@@ -1,77 +1,71 @@
 
-// export default function Header() {
-//   return (
-//     <header className="w-full bg-[#F4EFE5] px-6 md:px-12 py-5">
-//       <nav className="flex items-center justify-between">
-//         {/* Hotel name */}
-//         <a href="#" className="text-2xl tracking-[0.2em] font-semibold">
-//           ORIGO
-//         </a>
-
-//         {/* Navigation links */}
-//         <div className="hidden md:flex items-center gap-8 text-sm">
-//           <a href="#home" className="hover:text-[#667253] transition-colors">
-//             Home
-//           </a>
-//           <a href="#about" className="hover:text-[#667253] transition-colors">
-//             About
-//           </a>
-//           <a href="#rooms" className="hover:text-[#667253] transition-colors">
-//             Rooms
-//           </a>
-//           <a href="#experiences" className="hover:text-[#667253] transition-colors">
-//             Experiences
-//           </a>
-//           <a href="#gallery" className="hover:text-[#667253] transition-colors">
-//             Gallery
-//           </a>
-//         </div>
-
-//         {/* Booking link
-//         <a
-//           href="#booking"
-//           className="border border-[#667253] px-5 py-3 text-xs uppercase tracking-widest hover:bg-[#667253] hover:text-white transition-colors"
-//         >
-//           Book Your Stay
-//         </a> */}
-//       </nav>
-//     </header>
-//   );
-// }
-
-
-
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
-  const navigationLinks = [
-    { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Rooms", href: "#rooms" },
-    { label: "Experiences", href: "#experiences" },
-    { label: "Gallery", href: "#gallery" },
-  ];
+  const pathname = usePathname();
+  const isHomePage = pathname === "/";
+
+const navigationLinks = [
+  { label: "Home", href: "/#home" },
+  { label: "About", href: "/about" },
+  { label: "Rooms", href: "/rooms" },
+  { label: "Contact", href: "/contact" },
+];
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 40);
+    };
+
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [pathname]);
+
+  const isSolid = !isHomePage || isScrolled || isMenuOpen;
 
   return (
-    <header className="relative z-30 w-full bg-[#F4EFE5] px-6 py-5 md:px-12">
-      <nav className="flex items-center justify-between">
-
-        {/* Hotel Name */}
-        <a href="#home" className="text-2xl font-semibold tracking-[0.2em]">
+    <header
+      className={`${
+        isHomePage ? "fixed" : "sticky"
+      } left-0 top-0 z-50 w-full px-6 py-5 transition-all duration-500 md:px-12 ${
+        isSolid
+          ? "bg-[#F4EFE5] text-[#292923] shadow-sm"
+          : "bg-transparent text-white"
+      }`}
+    >
+      <nav className="relative flex items-center justify-between">
+        {/* ORIGO Wordmark */}
+        <a
+          href="/#home"
+          className="relative z-50 font-serif text-2xl tracking-[0.2em] md:text-3xl"
+        >
           ORIGO
         </a>
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-8 text-sm md:flex">
+        <div className="hidden items-center gap-10 text-sm md:flex">
           {navigationLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="transition-colors hover:text-[#667253]"
+              className="relative py-2 transition-opacity duration-300 hover:opacity-60"
             >
               {link.label}
             </a>
@@ -82,34 +76,61 @@ export default function Header() {
         <button
           type="button"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={
+            isMenuOpen ? "Close navigation menu" : "Open navigation menu"
+          }
           aria-expanded={isMenuOpen}
-          className="flex flex-col gap-1.5 md:hidden"
+          aria-controls="mobile-navigation"
+          className="relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-[6px] md:hidden"
         >
-          <span className="h-0.5 w-6 bg-[#292923]" />
-          <span className="h-0.5 w-6 bg-[#292923]" />
-          <span className="h-0.5 w-6 bg-[#292923]" />
+          <span
+            className={`h-px w-7 transition-all duration-300 ${
+              isMenuOpen ? "translate-y-[3.5px] rotate-45 bg-[#292923]" : isSolid ? "bg-[#292923]" : "bg-white"
+            }`}
+          />
+          <span
+            className={`h-px w-7 transition-all duration-300 ${
+              isMenuOpen
+                ? "-translate-y-[3.5px] -rotate-45 bg-[#292923]"
+                : isSolid
+                  ? "bg-[#292923]"
+                  : "bg-white"
+            }`}
+          />
         </button>
-
       </nav>
 
-      {/* Mobile Navigation */}
-      {isMenuOpen && (
-        <div className="absolute inset-x-0 top-full z-40 bg-[#F4EFE5] px-6 py-5 shadow-lg md:hidden">
-          <div className="flex flex-col gap-5 text-sm">
-            {navigationLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={() => setIsMenuOpen(false)}
-                className="transition-colors hover:text-[#667253]"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
+      {/* Mobile Navigation Overlay */}
+      <div
+        id="mobile-navigation"
+        className={`fixed inset-0 z-40 flex flex-col items-center justify-center bg-[#F4EFE5] transition-all duration-500 md:hidden ${
+          isMenuOpen
+            ? "visible translate-y-0 opacity-100"
+            : "invisible -translate-y-4 opacity-0"
+        }`}
+        aria-hidden={!isMenuOpen}
+      >
+        <div className="flex flex-col items-center gap-8">
+          {navigationLinks.map((link, index) => (
+            <a
+              key={link.label}
+              href={link.href}
+              tabIndex={isMenuOpen ? 0 : -1}
+              onClick={() => setIsMenuOpen(false)}
+              className="font-serif text-3xl text-[#292923] transition-colors duration-300 hover:text-[#667253]"
+              style={{
+                transitionDelay: isMenuOpen ? `${index * 70}ms` : "0ms",
+              }}
+            >
+              {link.label}
+            </a>
+          ))}
         </div>
-      )}
+
+        <p className="absolute bottom-10 text-[10px] uppercase tracking-[0.3em] text-[#667253]">
+          ORIGO WAYANAD
+        </p>
+      </div>
     </header>
   );
 }

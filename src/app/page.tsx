@@ -1,76 +1,193 @@
 
 // "use client";
 
-// import { useState } from "react";
+// import { useEffect, useState } from "react";
+
+// import Header from "@/components/layout/Header";
+// import Footer from "@/components/layout/Footer";
+
+// import Hero from "@/components/home/Hero";
+// import About from "@/components/home/About";
+// import Experiences from "@/components/home/Experiences";
+// import Gallery from "@/components/home/Gallery";
+// import BookingEnquiry from "@/components/home/BookingEnquiry";
+
+// import Rooms from "@/components/rooms/Rooms";
 
 // export default function Home() {
-//   const [isTransitioning, setIsTransitioning] = useState(false);
-//   const [showWelcome, setShowWelcome] = useState(true);
+//   const [showWelcome, setShowWelcome] = useState(false);
+//   const [introStage, setIntroStage] = useState("brand");
 
-//   const handleExplore = () => {
-//     setIsTransitioning(true);
+//   useEffect(() => {
+//     const hasVisited = sessionStorage.getItem("origoWelcomeSeen");
+
+//     if (hasVisited) return;
+
+//     setShowWelcome(true);
+
+//     // Start the home page reveal
+//     const exitTimer = setTimeout(() => {
+//       setIntroStage("exit");
+//     }, 3200);
+
+//     // Finish the welcome animation
+//     const finishTimer = setTimeout(() => {
+//       sessionStorage.setItem("origoWelcomeSeen", "true");
+//       setShowWelcome(false);
+//     }, 4700);
+
+//     return () => {
+//       clearTimeout(exitTimer);
+//       clearTimeout(finishTimer);
+//     };
+//   }, []);
+
+//   const handleSkip = () => {
+//     sessionStorage.setItem("origoWelcomeSeen", "true");
+//     setIntroStage("exit");
 
 //     setTimeout(() => {
 //       setShowWelcome(false);
-//     }, 1200);
+//     }, 1500);
 //   };
 
 //   return (
-//     <main className="relative min-h-screen overflow-hidden bg-[#F4EFE5] text-[#292923]">
-//       {/* Homepage behind the welcome screen */}
-//       <section className="min-h-screen flex flex-col items-center justify-center">
-//         <h1 className="text-5xl">Welcome to ORIGO</h1>
-//         <p className="mt-4">
-//           Your memorable stay begins here.
-//         </p>
-//       </section>
+//     <main className="relative min-h-screen overflow-hidden bg-[#EAE5DC] text-[#292923]">
 
-//       {/* Welcome screen */}
+//       {/* Existing Homepage */}
+//       <Header />
+//       <Hero introStage={introStage} />
+//       <About />
+//       <Rooms />
+//       <Experiences />
+//       <Gallery />
+//       <BookingEnquiry />
+//       <Footer />
+
+//       {/* Single Welcome Screen */}
 //       {showWelcome && (
-//         <section className="fixed inset-0 z-10 flex items-center justify-center overflow-hidden">
+//         <section
+//           className={`fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#EAE5DC] ${
+//             introStage === "exit" ? "welcome-exit" : ""
+//           }`}
+//         >
 
-//           {/* Left panel */}
-//           <div
-//             className={`absolute inset-y-0 left-0 w-1/2 bg-[#667253] transition-transform duration-[1200ms] ease-in-out ${
-//               isTransitioning ? "-translate-x-full" : "translate-x-0"
-//             }`}
-//           />
+//           {/* ORIGO Brand */}
+//           <div className="flex flex-col items-center text-center">
 
-//           {/* Right panel */}
-//           <div
-//             className={`absolute inset-y-0 right-0 w-1/2 bg-[#667253] transition-transform duration-[1200ms] ease-in-out ${
-//               isTransitioning ? "translate-x-full" : "translate-x-0"
-//             }`}
-//           />
-
-//           {/* Welcome content */}
-//           <div
-//             className={`relative z-10 text-center text-[#F4EFE5] px-6 transition-opacity duration-500 ${
-//               isTransitioning ? "opacity-0" : "opacity-100"
-//             }`}
-//           >
-//             <p className="uppercase tracking-[0.4em] text-sm mb-6">
-//               ORIGO WAYANAD
+//             <p className="mb-6 text-xs uppercase tracking-[0.5em] text-[#667253] welcome-subtitle">
+//               WELCOME TO
 //             </p>
 
-//             <h1 className="text-5xl md:text-7xl mb-6">
-//               A Stay to Remember
+//             <h1
+//               aria-label="ORIGO"
+//               className="flex overflow-hidden font-serif text-7xl tracking-[0.18em] text-[#292923] md:text-9xl"
+//             >
+//               {["O", "R", "I", "G", "O"].map((letter, index) => (
+//                 <span
+//                   key={index}
+//                   className="origo-letter"
+//                   style={{ animationDelay: `${index * 180}ms` }}
+//                 >
+//                   {letter}
+//                 </span>
+//               ))}
 //             </h1>
 
-//             <p className="text-lg mb-10">
-//               Discover a place where comfort meets nature.
+//             <div className="mx-auto mt-7 h-px w-16 bg-[#858B72] welcome-line" />
+
+//             <p className="mt-6 text-xs uppercase tracking-[0.3em] text-[#667253] welcome-subtitle">
+//               A PLACE TO FEEL AT HOME
 //             </p>
 
-//             <button
-//               onClick={handleExplore}
-//               disabled={isTransitioning}
-//               className="border border-[#F4EFE5] px-10 py-4 uppercase tracking-widest text-sm hover:bg-[#F4EFE5] hover:text-[#292923] transition-colors duration-300"
-//             >
-//               Explore Origo
-//             </button>
 //           </div>
+
+//           {/* Skip Intro */}
+//           <button
+//             onClick={handleSkip}
+//             className="absolute bottom-8 right-8 border-b border-[#292923]/50 pb-1 text-xs uppercase tracking-[0.2em] text-[#292923] transition-opacity hover:opacity-50"
+//           >
+//             Skip Intro
+//           </button>
+
 //         </section>
 //       )}
+
+//       {/* Animation Styles */}
+//       <style jsx global>{`
+//         .origo-letter {
+//           display: inline-block;
+//           opacity: 0;
+//           transform: translateY(-120%);
+//           animation: letterDrop 850ms
+//             cubic-bezier(0.16, 1, 0.3, 1) forwards;
+//         }
+
+//         @keyframes letterDrop {
+//           0% {
+//             opacity: 0;
+//             transform: translateY(-120%);
+//           }
+
+//           75% {
+//             opacity: 1;
+//             transform: translateY(12%);
+//           }
+
+//           100% {
+//             opacity: 1;
+//             transform: translateY(0);
+//           }
+//         }
+
+//         .welcome-subtitle {
+//           opacity: 0;
+//           animation: subtitleReveal 800ms ease-out 400ms forwards;
+//         }
+
+//         .welcome-line {
+//           transform: scaleX(0);
+//           transform-origin: center;
+//           animation: lineReveal 700ms ease-out 1300ms forwards;
+//         }
+
+//         @keyframes subtitleReveal {
+//           from {
+//             opacity: 0;
+//             transform: translateY(10px);
+//           }
+
+//           to {
+//             opacity: 1;
+//             transform: translateY(0);
+//           }
+//         }
+
+//         @keyframes lineReveal {
+//           to {
+//             transform: scaleX(1);
+//           }
+//         }
+
+//         .welcome-exit {
+//           animation: welcomePageExit 1500ms
+//             cubic-bezier(0.76, 0, 0.24, 1) forwards;
+//           pointer-events: none;
+//         }
+
+//         @keyframes welcomePageExit {
+//           0% {
+//             clip-path: inset(0 0 0 0);
+//             transform: scale(1);
+//           }
+
+//           100% {
+//             clip-path: inset(0 0 100% 0);
+//             transform: scale(1.02);
+//           }
+//         }
+//       `}</style>
+
 //     </main>
 //   );
 // }
@@ -78,7 +195,13 @@
 
 
 
+
+
+
 "use client";
+
+import { useEffect, useRef, useState } from "react";
+
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
@@ -89,154 +212,213 @@ import Gallery from "@/components/home/Gallery";
 import BookingEnquiry from "@/components/home/BookingEnquiry";
 
 import Rooms from "@/components/rooms/Rooms";
-
-import { useState } from "react";
-
+import StayAtGlance from "@/components/home/StayAtGlance";
 export default function Home() {
-  const [isOpening, setIsOpening] = useState(false);
-  const [showWelcome, setShowWelcome] = useState(true);
+  const [showWelcome, setShowWelcome] = useState(false);
+  const [isExiting, setIsExiting] = useState(false);
+  const skipTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const handleExplore = () => {
-    if (isOpening) return;
+  useEffect(() => {
+    const hasVisited = sessionStorage.getItem("origoWelcomeSeen");
 
-    setIsOpening(true);
+    if (hasVisited) return;
 
-    setTimeout(() => {
+    setShowWelcome(true);
+
+    // Begin the transition after the brand introduction
+    const exitTimer = setTimeout(() => {
+      setIsExiting(true);
+    }, 3400);
+
+    // Remove the welcome screen after the transition
+    const finishTimer = setTimeout(() => {
+      sessionStorage.setItem("origoWelcomeSeen", "true");
       setShowWelcome(false);
-    }, 2600);
+    }, 4900);
+
+    return () => {
+      clearTimeout(exitTimer);
+      clearTimeout(finishTimer);
+
+      if (skipTimer.current) {
+        clearTimeout(skipTimer.current);
+      }
+    };
+  }, []);
+
+  const handleSkip = () => {
+    if (isExiting) return;
+
+    setIsExiting(true);
+    sessionStorage.setItem("origoWelcomeSeen", "true");
+
+    skipTimer.current = setTimeout(() => {
+      setShowWelcome(false);
+    }, 1500);
   };
 
   return (
-    <main className="relative min-h-screen  bg-[#F4EFE5] text-[#292923]">
+    <main className="relative min-h-screen overflow-x-clip bg-[#EAE5DC] text-[#292923]">
 
-      {/* Homepage behind the doors */}
-{/* Homepage sections */}
-{!showWelcome && <Header />}
+      {/* Existing Homepage */}
+      <Header />
+      <Hero introStage={isExiting ? "exit" : "brand"} />
+      <About />
+      <Rooms />
 
-<Hero />
-<About />
-<Rooms />
-<Experiences />
-<Gallery />
-<BookingEnquiry />
-<Footer />
+      {/* <StayAtGlance /> */}
 
-      {/* Welcome screen and doors */}
+      <Experiences />
+      <Gallery />
+      <BookingEnquiry />
+      <Footer />
+
+      {/* ORIGO Welcome Introduction */}
       {showWelcome && (
         <section
-          className="fixed inset-0 z-20 overflow-hidden"
-          style={{
-            perspective: "1800px",
-            perspectiveOrigin: "center center",
-          }}
-        >
-
-          {/* Left wooden door */}
-          <div
-            className="absolute inset-y-0 left-0 w-1/2 z-20"
-            style={{
-              transformOrigin: "left center",
-              transform: isOpening
-                ? "rotateY(-105deg)"
-                : "rotateY(0deg)",
-              transition: "transform 2600ms cubic-bezier(0.65, 0, 0.35, 1)",
-              backfaceVisibility: "hidden",
-              transformStyle: "preserve-3d",
-              background:
-                "linear-gradient(90deg, #21130D 0%, #493020 25%, #382216 75%, #24150F 100%)",
-            }}
-          >
-            {/* Door frame */}
-            <div className="absolute inset-5 md:inset-8 border border-[#B18B55]/60">
-              <div className="absolute inset-3 md:inset-5 border border-[#B18B55]/35" />
-
-              {/* Upper decorative panel */}
-              <div className="absolute left-5 right-5 top-[12%] h-[30%] border border-[#B18B55]/50">
-                <div className="absolute inset-3 border border-[#B18B55]/25" />
-              </div>
-
-              {/* Lower decorative panel */}
-              <div className="absolute left-5 right-5 bottom-[12%] h-[30%] border border-[#B18B55]/50">
-                <div className="absolute inset-3 border border-[#B18B55]/25" />
-              </div>
-            </div>
-
-            {/* Left door handle */}
-            <div className="absolute right-5 md:right-10 top-1/2 -translate-y-1/2 flex flex-col items-center">
-              <div className="w-4 h-4 rounded-full bg-[#D2B477] shadow-md" />
-              <div className="w-1.5 h-14 bg-gradient-to-r from-[#92703E] via-[#E0C58C] to-[#92703E] rounded-full" />
-              <div className="w-4 h-4 rounded-full bg-[#D2B477] shadow-md" />
-            </div>
-          </div>
-
-          {/* Right wooden door */}
-          <div
-            className="absolute inset-y-0 right-0 w-1/2 z-20"
-            style={{
-              transformOrigin: "right center",
-              transform: isOpening
-                ? "rotateY(105deg)"
-                : "rotateY(0deg)",
-              transition: "transform 2600ms cubic-bezier(0.65, 0, 0.35, 1)",
-              backfaceVisibility: "hidden",
-              transformStyle: "preserve-3d",
-              background:
-                "linear-gradient(270deg, #21130D 0%, #493020 25%, #382216 75%, #24150F 100%)",
-            }}
-          >
-            {/* Door frame */}
-            <div className="absolute inset-5 md:inset-8 border border-[#B18B55]/60">
-              <div className="absolute inset-3 md:inset-5 border border-[#B18B55]/35" />
-
-              {/* Upper decorative panel */}
-              <div className="absolute left-5 right-5 top-[12%] h-[30%] border border-[#B18B55]/50">
-                <div className="absolute inset-3 border border-[#B18B55]/25" />
-              </div>
-
-              {/* Lower decorative panel */}
-              <div className="absolute left-5 right-5 bottom-[12%] h-[30%] border border-[#B18B55]/50">
-                <div className="absolute inset-3 border border-[#B18B55]/25" />
-              </div>
-            </div>
-
-            {/* Right door handle */}
-            <div className="absolute left-5 md:left-10 top-1/2 -translate-y-1/2 flex flex-col items-center">
-              <div className="w-4 h-4 rounded-full bg-[#D2B477] shadow-md" />
-              <div className="w-1.5 h-14 bg-gradient-to-r from-[#92703E] via-[#E0C58C] to-[#92703E] rounded-full" />
-              <div className="w-4 h-4 rounded-full bg-[#D2B477] shadow-md" />
-            </div>
-          </div>
-
-          {/* Welcome content */}
-          <div
-            className={`absolute inset-0 z-30 flex items-center justify-center px-6 text-center text-[#F4EFE5] transition-opacity duration-700 ${
-              isOpening ? "opacity-0" : "opacity-100"
+          className={`welcome-screen fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#EAE5DC] ${isExiting ? "welcome-screen-exit" : ""
             }`}
+        >
+          <div
+            className={`welcome-content flex flex-col items-center px-6 text-center ${isExiting ? "welcome-content-exit" : ""
+              }`}
           >
-            <div>
-              <p className="uppercase tracking-[0.4em] text-sm mb-6">
-                ORIGO WAYANAD
-              </p>
+            <p className="welcome-caption mb-8 text-[10px] uppercase tracking-[0.55em] text-[#667253] md:text-xs">
+              WELCOME TO
+            </p>
 
-              <h1 className="text-5xl md:text-7xl mb-6">
-                A Stay to Remember
-              </h1>
+            <h1
+              aria-label="ORIGO"
+              className="flex items-center justify-center gap-[0.04em] overflow-hidden font-serif text-7xl tracking-[0.12em] text-[#292923] sm:text-8xl md:text-9xl"
+            >
+              {["O", "R", "I", "G", "O"].map((letter, index) => (
+                <span
+                  key={index}
+                  className="welcome-letter"
+                  style={{
+                    animationDelay: `${index * 160}ms`,
+                  }}
+                >
+                  {letter}
+                </span>
+              ))}
+            </h1>
 
-              <p className="text-lg mb-10">
-                Discover a place where comfort meets nature.
-              </p>
-
-              <button
-                onClick={handleExplore}
-                disabled={isOpening}
-                className="border border-[#F4EFE5] px-10 py-4 uppercase tracking-widest text-sm hover:bg-[#F4EFE5] hover:text-[#292923] transition-colors duration-300 disabled:cursor-default"
-              >
-                Explore Origo
-              </button>
-            </div>
+            <p className="welcome-tagline mt-7 text-[10px] uppercase tracking-[0.3em] text-[#667253] md:text-xs">
+              A PLACE TO FEEL AT HOME
+            </p>
           </div>
+
+          <button
+            onClick={handleSkip}
+            disabled={isExiting}
+            className="absolute bottom-9 right-8 text-[10px] uppercase tracking-[0.2em] text-[#292923]/70 transition-opacity hover:opacity-40 disabled:opacity-0"
+          >
+            Skip Intro
+          </button>
         </section>
       )}
+
+      <style jsx global>{`
+        .welcome-letter {
+          display: inline-block;
+          opacity: 0;
+          transform: translate3d(0, -110%, 0);
+          animation: welcomeLetterDrop 900ms
+            cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes welcomeLetterDrop {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, -110%, 0);
+          }
+
+          75% {
+            opacity: 1;
+            transform: translate3d(0, 8%, 0);
+          }
+
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+          }
+        }
+
+        .welcome-caption,
+        .welcome-tagline {
+          opacity: 0;
+          animation: welcomeTextReveal 900ms ease-out forwards;
+        }
+
+        .welcome-caption {
+          animation-delay: 350ms;
+        }
+
+        .welcome-tagline {
+          animation-delay: 1200ms;
+        }
+
+        @keyframes welcomeTextReveal {
+          from {
+            opacity: 0;
+            transform: translateY(12px);
+          }
+
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        /* Clean cinematic reveal of the existing homepage */
+        .welcome-screen {
+          transform: translateY(0);
+          will-change: transform;
+        }
+
+        .welcome-screen-exit {
+          animation: welcomeScreenReveal 1500ms
+            cubic-bezier(0.77, 0, 0.175, 1) forwards;
+          pointer-events: none;
+        }
+
+        .welcome-content-exit {
+          animation: welcomeContentFade 500ms ease-out forwards;
+        }
+
+        @keyframes welcomeScreenReveal {
+          from {
+            transform: translateY(0);
+          }
+
+          to {
+            transform: translateY(-100%);
+          }
+        }
+
+        @keyframes welcomeContentFade {
+          from {
+            opacity: 1;
+            transform: translateY(0);
+          }
+
+          to {
+            opacity: 0;
+            transform: translateY(-25px);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .welcome-letter,
+          .welcome-caption,
+          .welcome-tagline {
+            animation-duration: 0.01ms;
+            animation-delay: 0ms;
+          }
+        }
+      `}</style>
+
     </main>
   );
 }

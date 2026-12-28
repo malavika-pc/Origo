@@ -148,6 +148,7 @@ export default function Gallery() {
               src={galleryImages[activeImage].image}
               alt={galleryImages[activeImage].title}
               fill
+              sizes="(max-width: 768px) 100vw, 70vw"
               priority
               className="object-cover animate-[galleryFade_500ms_ease-in-out]"
             />
@@ -179,7 +180,7 @@ export default function Gallery() {
                   src={item.image}
                   alt={item.title}
                   fill
-                  className="object-cover transition-transform duration-500 hover:scale-110"
+sizes="(max-width: 768px) 25vw, 15vw"                  className="object-cover transition-transform duration-500 hover:scale-110"
                 />
               </button>
             ))}

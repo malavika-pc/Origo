@@ -328,12 +328,235 @@
 //using gsap
 
 
+// "use client";
+
+// import Image from "next/image";
+// import { useEffect, useRef } from "react";
+// import gsap from "gsap";
+// import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+// const experiences = [
+//   {
+//     number: "01",
+//     title: "Comfortable Stay",
+//     description:
+//       "Enjoy a relaxing stay with clean rooms, comfortable beds and essential facilities.",
+//     image: "/images/rooms/deluxe-room.jpg",
+//     label: "REST & RELAX",
+//   },
+//   {
+//     number: "02",
+//     title: "Guest Assistance",
+//     description:
+//       "Our welcoming team is here to help make your stay smooth and comfortable.",
+//     image: "/images/amenities/reception.jpg",
+//     label: "HERE TO HELP",
+//   },
+// {
+//     number: "03",
+//     title: "Parking Facilities",
+//     description:
+//       "Enjoy convenient parking facilities during your visit to Origo.",
+//     image: "/images/amenities/parking.jpg",
+//     label: "EASY ARRIVAL",
+//   },
+
+//   {
+//     number: "04",
+//     title: "Modern Conveniences",
+//     description:
+//       "Enjoy everyday conveniences designed to make your stay easier and more comfortable.",
+//     image: "/images/amenities/convenience.jpg",
+//     label: "EVERYDAY COMFORT",
+//   },
+//   {
+//     number: "05",
+//     title: "Food & Dining",
+//     description:
+//       "Explore convenient dining options during your stay.",
+//     image: "/images/experiences/dining.jpg",
+//     label: "FOOD & MOMENTS",
+//   },
+// ];
+
+// export default function Experiences() {
+//   const sectionRef = useRef<HTMLElement>(null);
+//   const pinRef = useRef<HTMLDivElement>(null);
+// const headingRef = useRef<HTMLDivElement>(null);
+
+// useEffect(() => {
+//   gsap.registerPlugin(ScrollTrigger);
+
+//   const section = sectionRef.current;
+//   const pin = pinRef.current;
+//   const heading = headingRef.current;
+
+//   if (!section || !pin || !heading) return;
+
+//   const ctx = gsap.context(() => {
+//     const cards = gsap.utils.toArray<HTMLElement>(
+//       ".experience-card"
+//     );
+
+//     // Initially, show the first image and keep
+//     // the remaining images outside on the right.
+//     gsap.set(cards, { xPercent: 110 });
+//     gsap.set(cards[0], { xPercent: 0 });
+
+//     // Initially show the heading.
+//     gsap.set(heading, {
+//       autoAlpha: 1,
+//       x: 0,
+//     });
+
+//     const timeline = gsap.timeline({
+//       scrollTrigger: {
+//         trigger: section,
+//         start: "top top",
+//         end: () => `+=${window.innerHeight * 3}`,
+//         pin: pin,
+//         scrub: 1,
+//         invalidateOnRefresh: true,
+//       },
+//     });
+
+//     // Hide the heading only once, when scrolling begins.
+//     timeline.to(heading, {
+//       autoAlpha: 0,
+//       x: -30,
+//       duration: 0.25,
+//       ease: "power2.in",
+//     });
+
+//     // Move each image from right to left.
+//     for (let i = 0; i < cards.length - 1; i++) {
+//       timeline.to(
+//         cards[i],
+//         {
+//           xPercent: -110,
+//           duration: 1,
+//           ease: "none",
+//         },
+//         ">"
+//       );
+
+//       timeline.to(
+//         cards[i + 1],
+//         {
+//           xPercent: 0,
+//           duration: 1,
+//           ease: "none",
+//         },
+//         "<"
+//       );
+//     }
+//   }, section);
+
+//   return () => ctx.revert();
+// }, []);
+
+//   return (
+//     <section
+//       ref={sectionRef}
+//       className="relative bg-[#F4EFE5]"
+//     >
+//       <div
+//         ref={pinRef}
+//         className="flex min-h-screen flex-col justify-center overflow-hidden px-6 py-16 md:px-16"
+//       >
+//         <div className="mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-12 lg:items-center">
+
+//           {/* Left Side - Fixed Heading */}
+// <div
+//   ref={headingRef}
+//   className="relative z-10 lg:col-span-4"
+// >            <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.35em] text-[#667253]">
+//               THE ORIGO AMENITIES
+//             </p>
+
+//             <h2 className="font-serif text-4xl leading-tight text-[#292923] sm:text-5xl md:text-6xl">
+//              Comfort in every
+// <span className="block italic text-[#667253]">
+//   little detail.
+// </span>
+//             </h2>
+
+//             <p className="mt-6 max-w-sm text-sm leading-8 text-[#292923]/65">
+//               It is the little things that make a stay memorable.
+//               Discover the comforts and conveniences that make
+//               your time at Origo feel special.
+//             </p>
+
+//             <div className="mt-8 flex items-center gap-3">
+//               <span className="h-px w-12 bg-[#667253]" />
+//               <span className="text-[9px] uppercase tracking-[0.25em] text-[#667253]">
+//                 EXPLORE OUR FACILITIES
+//               </span>
+//             </div>
+//           </div>
+
+//           {/* Right Side - Sliding Experiences */}
+// <div className="relative h-[55vh] min-h-[380px] lg:col-span-8 lg:h-[72vh] lg:min-h-[520px]">            {experiences.map((experience) => (
+//               <article
+//                 key={experience.number}
+//                 className="experience-card absolute inset-0 flex flex-col bg-[#E6DDCF]"
+//               >
+//                 {/* Image */}
+//                 <div className="relative min-h-0 flex-1 overflow-hidden">
+//                   <Image
+//                     src={experience.image}
+//                     alt={experience.title}
+//                     fill
+//                     sizes="(max-width: 1024px) 100vw, 65vw"
+//                     className="object-cover"
+//                   />
+
+//                   <div className="absolute inset-0 bg-gradient-to-t from-[#292923]/40 via-transparent to-transparent" />
+
+//                   <span className="absolute bottom-5 left-5 text-[10px] tracking-[0.25em] text-white">
+//                     {experience.label}
+//                   </span>
+
+//                   <span className="absolute right-5 top-5 font-serif text-3xl text-white">
+//                     {experience.number}
+//                   </span>
+//                 </div>
+
+//                 {/* Description */}
+//                 <div className="flex flex-col justify-between gap-3 bg-[#E6DDCF] px-5 py-5 sm:flex-row sm:items-center sm:px-8 sm:py-6">
+//                   <div>
+//                     <h3 className="font-serif text-2xl text-[#292923] sm:text-3xl">
+//                       {experience.title}
+//                     </h3>
+
+//                     <p className="mt-2 max-w-md text-sm leading-7 text-[#292923]/65">
+//                       {experience.description}
+//                     </p>
+//                   </div>
+
+//                   <span className="hidden font-serif text-3xl text-[#667253] sm:block">
+//                     ↗
+//                   </span>
+//                 </div>
+//               </article>
+//             ))}
+
+//           </div>
+//         </div>
+//       </div>
+//     </section>
+//   );
+// }
+
+
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const experiences = [
   {
@@ -352,7 +575,7 @@ const experiences = [
     image: "/images/amenities/reception.jpg",
     label: "HERE TO HELP",
   },
-{
+  {
     number: "03",
     title: "Parking Facilities",
     description:
@@ -360,7 +583,6 @@ const experiences = [
     image: "/images/amenities/parking.jpg",
     label: "EASY ARRIVAL",
   },
-
   {
     number: "04",
     title: "Modern Conveniences",
@@ -372,8 +594,7 @@ const experiences = [
   {
     number: "05",
     title: "Food & Dining",
-    description:
-      "Explore convenient dining options during your stay.",
+    description: "Explore convenient dining options during your stay.",
     image: "/images/experiences/dining.jpg",
     label: "FOOD & MOMENTS",
   },
@@ -382,109 +603,90 @@ const experiences = [
 export default function Experiences() {
   const sectionRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
-const headingRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLDivElement>(null);
+  const cardsRef = useRef<(HTMLElement | null)[]>([]);
 
-useEffect(() => {
-  gsap.registerPlugin(ScrollTrigger);
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    const pin = pinRef.current;
+    const heading = headingRef.current;
+    const cards = cardsRef.current.filter((el): el is HTMLElement => Boolean(el));
 
-  const section = sectionRef.current;
-  const pin = pinRef.current;
-  const heading = headingRef.current;
+    if (!section || !pin || !heading || cards.length === 0) return;
 
-  if (!section || !pin || !heading) return;
+    const ctx = gsap.context(() => {
+      gsap.set(cards, { xPercent: 110 });
+      gsap.set(cards[0], { xPercent: 0 });
+      gsap.set(heading, { autoAlpha: 1, x: 0 });
 
-  const ctx = gsap.context(() => {
-    const cards = gsap.utils.toArray<HTMLElement>(
-      ".experience-card"
-    );
-
-    // Initially, show the first image and keep
-    // the remaining images outside on the right.
-    gsap.set(cards, { xPercent: 110 });
-    gsap.set(cards[0], { xPercent: 0 });
-
-    // Initially show the heading.
-    gsap.set(heading, {
-      autoAlpha: 1,
-      x: 0,
-    });
-
-    const timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: () => `+=${window.innerHeight * 3}`,
-        pin: pin,
-        scrub: 1,
-        invalidateOnRefresh: true,
-      },
-    });
-
-    // Hide the heading only once, when scrolling begins.
-    timeline.to(heading, {
-      autoAlpha: 0,
-      x: -30,
-      duration: 0.25,
-      ease: "power2.in",
-    });
-
-    // Move each image from right to left.
-    for (let i = 0; i < cards.length - 1; i++) {
-      timeline.to(
-        cards[i],
-        {
-          xPercent: -110,
-          duration: 1,
-          ease: "none",
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          id: "experiences-pin",
+          trigger: section,
+          start: "top top",
+          end: () => `+=${window.innerHeight * cards.length}`,
+          pin: pin,
+          pinSpacing: true,
+          scrub: 1,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
         },
-        ">"
-      );
+      });
 
-      timeline.to(
-        cards[i + 1],
-        {
-          xPercent: 0,
-          duration: 1,
-          ease: "none",
-        },
-        "<"
-      );
-    }
-  }, section);
+      timeline.to(heading, {
+        autoAlpha: 0,
+        x: -30,
+        duration: 0.25,
+        ease: "power2.in",
+      });
 
-  return () => ctx.revert();
-}, []);
+      for (let i = 0; i < cards.length - 1; i++) {
+        timeline
+          .to(
+            cards[i],
+            {
+              xPercent: -110,
+              duration: 1,
+              ease: "none",
+            },
+            ">"
+          )
+          .to(
+            cards[i + 1],
+            {
+              xPercent: 0,
+              duration: 1,
+              ease: "none",
+            },
+            "<"
+          );
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative bg-[#F4EFE5]"
-    >
+    <section ref={sectionRef} className="relative bg-[#F4EFE5]">
       <div
         ref={pinRef}
         className="flex min-h-screen flex-col justify-center overflow-hidden px-6 py-16 md:px-16"
       >
         <div className="mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-12 lg:items-center">
-
-          {/* Left Side - Fixed Heading */}
-<div
-  ref={headingRef}
-  className="relative z-10 lg:col-span-4"
->            <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.35em] text-[#667253]">
+          <div ref={headingRef} className="relative z-10 lg:col-span-4">
+            <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.35em] text-[#667253]">
               THE ORIGO AMENITIES
             </p>
 
             <h2 className="font-serif text-4xl leading-tight text-[#292923] sm:text-5xl md:text-6xl">
-             Comfort in every
-<span className="block italic text-[#667253]">
-  little detail.
-</span>
+              Comfort in every
+              <span className="block italic text-[#667253]">little detail.</span>
             </h2>
 
             <p className="mt-6 max-w-sm text-sm leading-8 text-[#292923]/65">
-              It is the little things that make a stay memorable.
-              Discover the comforts and conveniences that make
-              your time at Origo feel special.
+              It is the little things that make a stay memorable. Discover the
+              comforts and conveniences that make your time at Origo feel
+              special.
             </p>
 
             <div className="mt-8 flex items-center gap-3">
@@ -495,13 +697,15 @@ useEffect(() => {
             </div>
           </div>
 
-          {/* Right Side - Sliding Experiences */}
-<div className="relative h-[55vh] min-h-[380px] lg:col-span-8 lg:h-[72vh] lg:min-h-[520px]">            {experiences.map((experience) => (
+          <div className="relative h-[55vh] min-h-[380px] lg:col-span-8 lg:h-[72vh] lg:min-h-[520px]">
+            {experiences.map((experience, idx) => (
               <article
                 key={experience.number}
-                className="experience-card absolute inset-0 flex flex-col bg-[#E6DDCF]"
+                ref={(el) => {
+                  cardsRef.current[idx] = el;
+                }}
+                className="absolute inset-0 flex flex-col bg-[#E6DDCF]"
               >
-                {/* Image */}
                 <div className="relative min-h-0 flex-1 overflow-hidden">
                   <Image
                     src={experience.image}
@@ -522,7 +726,6 @@ useEffect(() => {
                   </span>
                 </div>
 
-                {/* Description */}
                 <div className="flex flex-col justify-between gap-3 bg-[#E6DDCF] px-5 py-5 sm:flex-row sm:items-center sm:px-8 sm:py-6">
                   <div>
                     <h3 className="font-serif text-2xl text-[#292923] sm:text-3xl">
@@ -540,7 +743,6 @@ useEffect(() => {
                 </div>
               </article>
             ))}
-
           </div>
         </div>
       </div>

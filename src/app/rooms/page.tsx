@@ -1,6 +1,6 @@
 
 "use client";
-
+import Header from "@/components/layout/Header";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
@@ -179,6 +179,8 @@ export default function RoomsPage() {
   }, []);
 
   return (
+    <>
+      <Header />
     <main ref={pageRef} className="bg-[#F4EFE5] text-[#292923]">
       {/* Opening */}
       <section className="px-6 pb-20 pt-36 md:px-16 md:pb-28 md:pt-44">
@@ -356,5 +358,6 @@ export default function RoomsPage() {
         </div>
       </section>
     </main>
+    </>
   );
 }

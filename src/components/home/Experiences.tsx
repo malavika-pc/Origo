@@ -614,6 +614,8 @@ export default function Experiences() {
 
     if (!section || !pin || !heading || cards.length === 0) return;
 
+    let mm: gsap.MatchMedia | null = null;
+
     const ctx = gsap.context(() => {
       gsap.set(cards, { xPercent: 110 });
       gsap.set(cards[0], { xPercent: 0 });
@@ -633,11 +635,14 @@ export default function Experiences() {
         },
       });
 
-      timeline.to(heading, {
-        autoAlpha: 0,
-        x: -30,
-        duration: 0.25,
-        ease: "power2.in",
+      mm = gsap.matchMedia();
+      mm.add("(min-width: 1024px)", () => {
+        timeline.to(heading, {
+          autoAlpha: 0,
+          x: -30,
+          duration: 0.25,
+          ease: "power2.in",
+        });
       });
 
       for (let i = 0; i < cards.length - 1; i++) {
@@ -663,7 +668,10 @@ export default function Experiences() {
       }
     }, sectionRef);
 
-    return () => ctx.revert();
+    return () => {
+      mm?.revert();
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -672,24 +680,24 @@ export default function Experiences() {
         ref={pinRef}
         className="flex min-h-screen flex-col justify-center overflow-hidden px-6 py-16 md:px-16"
       >
-        <div className="mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-12 lg:items-center">
+        <div className="mx-auto grid w-full max-w-7xl gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
           <div ref={headingRef} className="relative z-10 lg:col-span-4">
-            <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.35em] text-[#667253]">
+            <p className="mb-3 text-[10px] font-medium uppercase tracking-[0.35em] text-[#667253] lg:mb-5">
               THE ORIGO AMENITIES
             </p>
 
-            <h2 className="font-serif text-4xl leading-tight text-[#292923] sm:text-5xl md:text-6xl">
+            <h2 className="font-serif text-3xl leading-tight text-[#292923] sm:text-5xl md:text-6xl">
               Comfort in every
               <span className="block italic text-[#667253]">little detail.</span>
             </h2>
 
-            <p className="mt-6 max-w-sm text-sm leading-8 text-[#292923]/65">
+            <p className="mt-4 hidden max-w-sm text-sm leading-8 text-[#292923]/65 lg:mt-6 lg:block">
               It is the little things that make a stay memorable. Discover the
               comforts and conveniences that make your time at Origo feel
               special.
             </p>
 
-            <div className="mt-8 flex items-center gap-3">
+            <div className="mt-5 flex items-center gap-3 lg:mt-8">
               <span className="h-px w-12 bg-[#667253]" />
               <span className="text-[9px] uppercase tracking-[0.25em] text-[#667253]">
                 EXPLORE OUR FACILITIES
@@ -697,14 +705,14 @@ export default function Experiences() {
             </div>
           </div>
 
-          <div className="relative h-[55vh] min-h-[380px] lg:col-span-8 lg:h-[72vh] lg:min-h-[520px]">
+          <div className="relative h-[56vh] min-h-[390px] lg:col-span-8 lg:h-[72vh] lg:min-h-[520px]">
             {experiences.map((experience, idx) => (
               <article
                 key={experience.number}
                 ref={(el) => {
                   cardsRef.current[idx] = el;
                 }}
-                className="absolute inset-0 flex flex-col bg-[#E6DDCF]"
+                className="absolute inset-0 flex flex-col-reverse bg-[#E6DDCF] lg:flex-col"
               >
                 <div className="relative min-h-0 flex-1 overflow-hidden">
                   <Image
@@ -726,13 +734,13 @@ export default function Experiences() {
                   </span>
                 </div>
 
-                <div className="flex flex-col justify-between gap-3 bg-[#E6DDCF] px-5 py-5 sm:flex-row sm:items-center sm:px-8 sm:py-6">
+                <div className="flex flex-col justify-between gap-2 bg-[#E6DDCF] px-5 py-4 sm:flex-row sm:items-center sm:px-8 sm:py-6">
                   <div>
                     <h3 className="font-serif text-2xl text-[#292923] sm:text-3xl">
                       {experience.title}
                     </h3>
 
-                    <p className="mt-2 max-w-md text-sm leading-7 text-[#292923]/65">
+                    <p className="mt-1.5 max-w-md text-sm leading-6 text-[#292923]/65 sm:mt-2 sm:leading-7">
                       {experience.description}
                     </p>
                   </div>

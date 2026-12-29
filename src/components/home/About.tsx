@@ -431,7 +431,7 @@ export default function About() {
                 }}
               >
                 <div
-                  className="h-full w-full"
+                  className="relative h-full w-full"
                   style={{
                     transform: `translateY(${parallaxY}px)`,
                     willChange: "transform",

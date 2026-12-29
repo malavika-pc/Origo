@@ -434,7 +434,8 @@ export default function RoomsPage() {
   const [selectedRoomIndex, setSelectedRoomIndex] = useState<number | null>(
     null
   );
-
+const [isMobile, setIsMobile] = useState(false);
+  const stackRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const page = pageRef.current;
     if (!page) return;
@@ -462,10 +463,37 @@ export default function RoomsPage() {
     );
   }, [selectedRoomIndex]);
 
-  const handleCardClick = (index: number) => {
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (!isMobile || !stackRef.current) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsSpread(entry.isIntersecting);
+      },
+      {
+        threshold: 0.45,
+        rootMargin: "-40px 0px -40px 0px",
+      }
+    );
+
+    observer.observe(stackRef.current);
+    return () => observer.disconnect();
+  }, [isMobile]);
+
+const handleCardClick = (index: number) => {
     setFrontIndex(index);
     setSelectedRoomIndex(index);
-    setIsSpread(false);
+    if (!isMobile) {
+      setIsSpread(false);
+    }
 
     requestAnimationFrame(() => {
       detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -524,7 +552,8 @@ export default function RoomsPage() {
             </div>
 
             {/* Single consistent hover trigger on the stack container */}
-            <div
+        <div
+              ref={stackRef}
               className="relative mx-auto flex h-[360px] w-full max-w-5xl items-center justify-center sm:h-[430px]"
               style={{ perspective: "1600px" }}
               onPointerEnter={(e) => {
@@ -540,12 +569,49 @@ export default function RoomsPage() {
                   (index - frontIndex + roomDetails.length) % roomDetails.length;
                 const isFront = rel === 0;
 
-                const spreadX =
-                  rel === 0 ? -155 : rel === 1 ? 35 : 215;
-                const spreadY = rel === 0 ? 12 : rel === 1 ? -14 : -34;
-                const spreadZ = rel === 0 ? 110 : rel === 1 ? 0 : -110;
-                const spreadRotY = rel === 0 ? -16 : rel === 1 ? -20 : -24;
+const spreadX = isMobile
+                  ? rel === 0
+                    ? -48
+                    : rel === 1
+                      ? 0
+                      : 48
+                  : rel === 0
+                    ? -155
+                    : rel === 1
+                      ? 35
+                      : 215;
 
+                const spreadY = isMobile
+                  ? rel === 0
+                    ? 14
+                    : rel === 1
+                      ? -8
+                      : -24
+                  : rel === 0
+                    ? 12
+                    : rel === 1
+                      ? -14
+                      : -34;
+
+                const spreadZ = isMobile
+                  ? rel === 0
+                    ? 36
+                    : -28
+                  : rel === 0
+                    ? 110
+                    : rel === 1
+                      ? 0
+                      : -110;
+
+                const spreadRotY = isMobile
+                  ? rel === 0
+                    ? -7
+                    : -11
+                  : rel === 0
+                    ? -16
+                    : rel === 1
+                      ? -20
+                      : -24;
                 const stackX = 0;
                 const stackY = rel === 0 ? 14 : rel === 1 ? -14 : -32;
                 const stackZ = rel === 0 ? 40 : rel === 1 ? -55 : -130;

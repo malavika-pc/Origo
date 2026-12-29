@@ -595,7 +595,7 @@ const experiences = [
     number: "05",
     title: "Food & Dining",
     description: "Explore convenient dining options during your stay.",
-    image: "/images/experiences/dining.jpg",
+    image: "/images/amenities/dining.jpg",
     label: "FOOD & MOMENTS",
   },
 ];

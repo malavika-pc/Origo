@@ -924,7 +924,7 @@ export default function RoomsPage() {
     return () => mq.removeEventListener("change", update);
   }, []);
 
-useEffect(() => {
+  useEffect(() => {
     const el = stackRef.current;
     if (!el || !isMobile) return;
 
@@ -941,7 +941,24 @@ useEffect(() => {
     observer.observe(el);
     return () => observer.disconnect();
   }, [isMobile]);
+useEffect(() => {
+    if (!isMobile || !isSpread) {
+      setHoveredIndex(null);
+      return;
+    }
 
+    let current = 0;
+    setHoveredIndex(0);
+
+    const timer = window.setInterval(() => {
+      current = (current + 1) % roomDetails.length;
+      setHoveredIndex(current);
+    }, 1500);
+
+    return () => {
+      window.clearInterval(timer);
+    };
+  }, [isMobile, isSpread]);
   const handleCardClick = (index: number) => {
     setFrontIndex(index);
     setSelectedRoomIndex(index);
@@ -983,7 +1000,7 @@ useEffect(() => {
 
         {/* Video-inspired 3D Folder Stack */}
         <section className="px-4 pb-20 md:px-16 md:pb-24">
-          <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl bg-[#2E3426] px-5 py-12 text-[#F4EFE5] md:px-12 md:py-16">
+          <div className="mx-auto max-w-7xl overflow-x-clip rounded-3xl bg-[#2E3426] px-5 py-12 text-[#F4EFE5] sm:overflow-hidden md:px-12 md:py-16">
             <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h2 className="mt-1.5 font-serif text-2xl md:text-4xl">
@@ -995,7 +1012,7 @@ useEffect(() => {
             {/* Single consistent hover trigger on the stack container */}
             <div
               ref={stackRef}
-              className="relative mx-auto flex h-[380px] w-full max-w-5xl items-center justify-center sm:h-[430px]"
+              className="relative mx-auto flex h-[390px] w-full max-w-5xl items-center justify-center sm:h-[430px]"
               style={{ perspective: "1600px" }}
               onPointerEnter={(e) => {
                 if (e.pointerType === "mouse") setIsSpread(true);
@@ -1011,31 +1028,30 @@ useEffect(() => {
                 const rel =
                   (index - frontIndex + roomDetails.length) % roomDetails.length;
                 const isFront = rel === 0;
-                const isHovered = !isMobile && hoveredIndex === index;
+const isHovered = hoveredIndex === index;
+                const spreadX = isMobile
+                  ? rel === 0
+                    ? -54
+                    : rel === 1
+                      ? 0
+                      : 54
+                  : rel === 0
+                    ? -155
+                    : rel === 1
+                      ? 35
+                      : 215;
 
-const spreadX = isMobile
-  ? rel === 0
-    ? -88
-    : rel === 1
-      ? 0
-      : 88
-  : rel === 0
-    ? -155
-    : rel === 1
-      ? 35
-      : 215;
-
-const spreadY = isMobile
-  ? rel === 0
-    ? 22
-    : rel === 1
-      ? -6
-      : -30
-  : rel === 0
-    ? 12
-    : rel === 1
-      ? -14
-      : -34;
+                const spreadY = isMobile
+                  ? rel === 0
+                    ? 14
+                    : rel === 1
+                      ? -4
+                      : -20
+                  : rel === 0
+                    ? 12
+                    : rel === 1
+                      ? -14
+                      : -34;
 
                 const spreadZ = isMobile
                   ? rel === 0
@@ -1048,39 +1064,36 @@ const spreadY = isMobile
                       : -110;
 
                 const spreadRotY = isMobile
-  ? rel === 0
-    ? -5
-    : rel === 1
-      ? -8
-      : -11
-  : rel === 0
-    ? -16
-    : rel === 1
-      ? -20
-      : -24;
+                  ? rel === 0
+                    ? -10
+                    : rel === 1
+                      ? -13
+                      : -16
+                  : rel === 0
+                    ? -16
+                    : rel === 1
+                      ? -20
+                      : -24;
 
                 const stackX = 0;
                 const stackY = rel === 0 ? 14 : rel === 1 ? -14 : -32;
                 const stackZ = rel === 0 ? 40 : rel === 1 ? -55 : -130;
                 const stackRotY = 0;
 
-                // const liftY = isHovered ? -22 : 0;
-                // const liftZ = isHovered ? 38 : 0;
-
-const liftY = isHovered ? -16 : 0;
-const baseX = isSpread ? spreadX : stackX;
-const baseY = (isSpread ? spreadY : stackY) + liftY;
-const baseZ = isSpread ? spreadZ : stackZ;
-const baseRotY = isSpread ? spreadRotY : stackRotY;
-const baseScale = isSpread
-  ? isFront
-    ? 1
-    : 0.94
-  : isFront
-    ? 1
-    : rel === 1
-      ? 0.95
-      : 0.9;
+                const liftY = isHovered ? -16 : 0;
+                const baseX = isSpread ? spreadX : stackX;
+                const baseY = (isSpread ? spreadY : stackY) + liftY;
+                const baseZ = isSpread ? spreadZ : stackZ;
+                const baseRotY = isSpread ? spreadRotY : stackRotY;
+                const baseScale = isSpread
+                  ? isFront
+                    ? 1
+                    : 0.94
+                  : isFront
+                    ? 1
+                    : rel === 1
+                      ? 0.95
+                      : 0.9;
 
                 const transform = `translate3d(${baseX}px, ${baseY}px, ${baseZ}px) rotateY(${baseRotY}deg) scale(${baseScale})`;
 
@@ -1098,17 +1111,17 @@ const baseScale = isSpread
                     onPointerLeave={(e) => {
                       if (e.pointerType === "mouse") setHoveredIndex(null);
                     }}
-style={{
-  transform,
-  zIndex: rel === 0 ? 30 : rel === 1 ? 20 : 10,
-  transformStyle: "preserve-3d",
-  willChange: "transform",
-}}
-                    className="group absolute w-[76%] max-w-[460px] text-left transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none"
+                    style={{
+                      transform,
+                      zIndex: rel === 0 ? 30 : rel === 1 ? 20 : 10,
+                      transformStyle: "preserve-3d",
+                      willChange: "transform",
+                    }}
+                    className="group absolute w-[72%] max-w-[460px] text-left transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none sm:w-[76%]"
                   >
                     {/* Folder Tab */}
                     <div
-                      className={`ml-4 inline-flex rounded-t-xl border border-b-0 px-4 py-1.5 text-[11px] tracking-[0.14em] transition-colors ${
+                      className={`ml-3 inline-flex rounded-t-xl border border-b-0 px-2.5 py-1 text-[9px] tracking-[0.12em] transition-colors sm:ml-4 sm:px-4 sm:py-1.5 sm:text-[11px] sm:tracking-[0.14em] ${
                         selectedRoomIndex === index
                           ? "border-[#DCCBB4] bg-[#2A2A24] text-[#F4EFE5]"
                           : "border-white/15 bg-[#1B1B18] text-[#DCCBB4]"
@@ -1128,16 +1141,20 @@ style={{
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-                      <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
-                        <div>
-                          <p className="text-[10px] tracking-[0.26em] text-[#DCCBB4]">
+                      <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2 sm:bottom-5 sm:left-5 sm:right-5">
+                        <div className="min-w-0">
+                          <p className="text-[9px] tracking-[0.22em] text-[#DCCBB4] sm:text-[10px] sm:tracking-[0.26em]">
                             ROOM {room.number}
                           </p>
-                          <p className="mt-1 font-serif text-2xl text-white">
+                          <p className="mt-1 truncate font-serif text-lg text-white sm:text-2xl">
                             {room.name}
                           </p>
                         </div>
-                        <span className="rounded-full bg-white/15 px-3 py-1 text-[10px] tracking-[0.2em] text-white backdrop-blur-sm">
+                        <span
+                          className={`shrink-0 rounded-full bg-white/15 px-2.5 py-1 text-[9px] tracking-[0.14em] text-white backdrop-blur-sm sm:px-3 sm:text-[10px] sm:tracking-[0.2em] ${
+                            isMobile && !isFront ? "hidden" : ""
+                          }`}
+                        >
                           DETAILS ↗
                         </span>
                       </div>

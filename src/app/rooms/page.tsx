@@ -924,39 +924,22 @@ export default function RoomsPage() {
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  useEffect(() => {
+useEffect(() => {
     const el = stackRef.current;
     if (!el || !isMobile) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        setIsSpread(entry.isIntersecting);
+        if (entry.isIntersecting) {
+          setIsSpread(true);
+        }
       },
-      {
-        threshold: 0.15,
-        rootMargin: "0px 0px -10% 0px",
-      }
+      { threshold: 0.2 }
     );
 
     observer.observe(el);
-
-    const checkScrollFallback = () => {
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      const inView = rect.top < vh * 0.82 && rect.bottom > vh * 0.18;
-      setIsSpread(inView);
-    };
-
-    checkScrollFallback();
-    window.addEventListener("scroll", checkScrollFallback, { passive: true });
-    window.addEventListener("resize", checkScrollFallback);
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", checkScrollFallback);
-      window.removeEventListener("resize", checkScrollFallback);
-    };
+    return () => observer.disconnect();
   }, [isMobile]);
 
   const handleCardClick = (index: number) => {
@@ -1012,7 +995,7 @@ export default function RoomsPage() {
             {/* Single consistent hover trigger on the stack container */}
             <div
               ref={stackRef}
-              className="relative mx-auto flex h-[360px] w-full max-w-5xl items-center justify-center sm:h-[430px]"
+              className="relative mx-auto flex h-[380px] w-full max-w-5xl items-center justify-center sm:h-[430px]"
               style={{ perspective: "1600px" }}
               onPointerEnter={(e) => {
                 if (e.pointerType === "mouse") setIsSpread(true);
@@ -1030,29 +1013,29 @@ export default function RoomsPage() {
                 const isFront = rel === 0;
                 const isHovered = !isMobile && hoveredIndex === index;
 
-                const spreadX = isMobile
-                  ? rel === 0
-                    ? -48
-                    : rel === 1
-                      ? 0
-                      : 48
-                  : rel === 0
-                    ? -155
-                    : rel === 1
-                      ? 35
-                      : 215;
+const spreadX = isMobile
+  ? rel === 0
+    ? -88
+    : rel === 1
+      ? 0
+      : 88
+  : rel === 0
+    ? -155
+    : rel === 1
+      ? 35
+      : 215;
 
-                const spreadY = isMobile
-                  ? rel === 0
-                    ? 14
-                    : rel === 1
-                      ? -8
-                      : -24
-                  : rel === 0
-                    ? 12
-                    : rel === 1
-                      ? -14
-                      : -34;
+const spreadY = isMobile
+  ? rel === 0
+    ? 22
+    : rel === 1
+      ? -6
+      : -30
+  : rel === 0
+    ? 12
+    : rel === 1
+      ? -14
+      : -34;
 
                 const spreadZ = isMobile
                   ? rel === 0
@@ -1065,14 +1048,16 @@ export default function RoomsPage() {
                       : -110;
 
                 const spreadRotY = isMobile
-                  ? rel === 0
-                    ? -7
-                    : -11
-                  : rel === 0
-                    ? -16
-                    : rel === 1
-                      ? -20
-                      : -24;
+  ? rel === 0
+    ? -5
+    : rel === 1
+      ? -8
+      : -11
+  : rel === 0
+    ? -16
+    : rel === 1
+      ? -20
+      : -24;
 
                 const stackX = 0;
                 const stackY = rel === 0 ? 14 : rel === 1 ? -14 : -32;

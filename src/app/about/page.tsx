@@ -1510,7 +1510,7 @@ function TextFlipBook() {
   const spread = bookSpreads[current];
 
   return (
-    <section className="border-t border-[#292923]/10 bg-[#E4DCCB] px-3 py-16 text-[#292923] sm:px-6 md:px-16 md:py-28">
+    <section className="border-t border-[#292923]/10 bg-[#E4DCCB] px-3 py-8 text-[#292923] sm:px-6 sm:py-12 md:px-16 md:py-14">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-3 px-1 sm:mb-10 sm:gap-4 sm:px-0">
           <div className="min-w-0">
@@ -1928,7 +1928,7 @@ export default function AboutPage() {
         </section>
 
 {/* 02 - Our Story + Split Spotlight & Numbered Rail */}
-<section className="relative overflow-hidden border-t border-[#292923]/10 bg-gradient-to-b from-[#F4EFE5] via-[#EFE8DA] to-[#F4EFE5] px-5 py-14 sm:px-6 md:px-16 md:py-24">
+<section className="relative overflow-hidden border-t border-[#292923]/10 bg-gradient-to-b from-[#F4EFE5] via-[#EFE8DA] to-[#F4EFE5] px-5 py-8 sm:px-6 sm:py-10 md:px-16 md:py-14">
   {/* Subtle warm botanical wash */}
   <div
     aria-hidden="true"
@@ -1940,7 +1940,7 @@ export default function AboutPage() {
   />
 
   <div className="relative z-10 mx-auto grid max-w-7xl items-start gap-10 md:grid-cols-2 md:items-center md:gap-16">
-    <div className="max-w-xl rounded-2xl border border-[#292923]/10 bg-[#FAF7F2]/75 p-6 backdrop-blur-[2px] sm:p-8">
+    {/* <div className="max-w-xl rounded-2xl border border-[#292923]/10 bg-[#FAF7F2]/75 p-6 backdrop-blur-[2px] sm:p-8">
       <p className="mb-3 text-xs uppercase tracking-[0.26em] text-[#667253] sm:mb-4 sm:tracking-[0.3em]">
         The Story of Origo
       </p>
@@ -1960,72 +1960,204 @@ export default function AboutPage() {
         stopover, we focus on keeping everything comfortable, tidy, and easy
         from check-in to check-out.
       </p>
-    </div>
+    </div> */}
+<div
+  className="group relative max-w-xl"
+  style={{ perspective: "1100px" }}
+>
+  {/* Offset olive shadow block */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 translate-x-3 translate-y-3 rounded-2xl bg-[#667253]/25 transition-transform duration-500 ease-out group-hover:translate-x-4 group-hover:translate-y-4"
+  />
 
-    {/* Right: Editorial Spotlight + Numbered Rail */}
-    <div className="relative min-w-0 border-t border-[#292923]/15 pt-5 sm:pt-6">
-      <div className="grid grid-cols-2 gap-2.5 border-b border-[#292923]/12 pb-3.5 sm:grid-cols-4 sm:gap-3 sm:pb-4">
-        {missionValues.map((item, idx) => {
-          const isActive = idx === activeValue;
-          return (
+  <article className="relative overflow-hidden rounded-2xl border border-[#667253]/35 bg-[#EAE1CF] p-6 shadow-[0_20px_45px_rgba(41,41,35,0.14)] transition-all duration-500 ease-out [transform-style:preserve-3d] group-hover:-translate-y-1 group-hover:[transform:rotateX(2deg)_rotateY(-2deg)] sm:p-8">
+    {/* Top olive accent bar */}
+    <div
+      aria-hidden="true"
+      className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#667253] via-[#8A9676] to-[#DCCBB4]"
+    />
+
+    {/* Inner hairline inset */}
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-3 rounded-xl border border-[#292923]/10"
+    />
+
+    <div className="relative z-10">
+      <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#4A523F]">
+        The Story of Origo
+      </p>
+
+      <h2 className="about-heading mt-3 font-serif text-3xl leading-tight text-[#292923] sm:text-4xl md:text-[44px]">
+        Simple Stays, Done Well.
+      </h2>
+
+      <p className="mt-4 text-[15px] leading-7 text-[#292923]/85 sm:text-base">
+        Set amidst the greenery of Wayanad, Origo is built around a simple idea:
+        when you travel, you want a clean room, a peaceful night&apos;s sleep, and
+        people who make you feel welcome.
+      </p>
+
+      <p className="mt-3.5 text-[15px] leading-7 text-[#292923]/75 sm:text-base">
+        Whether you are here for a weekend break, a family trip, or a short
+        stopover, we focus on keeping everything comfortable, tidy, and easy from
+        check-in to check-out.
+      </p>
+    </div>
+  </article>
+</div>
+{/* Right: Editorial Spotlight + Numbered Rail */}
+{/* Right: Stacked Editorial Deck + Spotlight (Compact Size) */}
+<div className="relative min-w-0 border-t border-[#292923]/15 pt-4 sm:pt-5">
+  <div className="grid grid-cols-2 gap-2 pb-2.5 sm:grid-cols-4 sm:gap-2.5">
+    {missionValues.map((item, idx) => {
+      const isActive = idx === activeValue;
+      const tabTitle = item.label.replace("Our ", "");
+      return (
+        <button
+          key={item.id}
+          type="button"
+          onClick={() => setActiveValue(idx)}
+          className={`group relative overflow-hidden rounded-xl border px-2.5 py-2 text-left transition-all duration-300 sm:px-3 ${
+            isActive
+              ? "border-[#2E3426] bg-[#2E3426] text-[#F4EFE5] shadow-[0_10px_22px_rgba(46,52,38,0.18)]"
+              : "border-[#292923]/12 bg-[#FFFDF9]/85 text-[#292923] hover:border-[#667253]/40 hover:bg-[#EAE1CF]"
+          }`}
+        >
+          <div className="flex items-center justify-between text-[9px] tracking-[0.18em] sm:text-[10px] sm:tracking-[0.22em]">
+            <span className={isActive ? "text-[#DCCBB4]" : "text-[#667253]"}>
+              {item.number}
+            </span>
+            <span
+              className={`h-1.5 w-1.5 rounded-full transition-transform duration-300 ${
+                isActive ? "scale-110 bg-[#DCCBB4]" : "bg-[#292923]/20"
+              }`}
+            />
+          </div>
+          <p
+            className={`mt-0.5 truncate font-serif text-sm sm:text-[15px] ${
+              isActive ? "italic text-white" : "text-[#292923]/80"
+            }`}
+          >
+            {tabTitle}
+          </p>
+          {isActive && (
+            <span
+              key={`bar-${item.id}`}
+              className="origo-tab-progress absolute inset-x-0 bottom-0 h-[2px] origin-left bg-[#DCCBB4]"
+            />
+          )}
+        </button>
+      );
+    })}
+  </div>
+
+  <div className="relative mt-2.5 sm:mt-3">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-3 -bottom-2.5 h-full rounded-2xl border border-[#292923]/10 bg-[#DCCBB4]/50 transition-transform duration-500"
+    />
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-1.5 -bottom-1 h-full -rotate-[0.6deg] rounded-2xl border border-[#667253]/25 bg-[#4A523F]/25 transition-transform duration-500"
+    />
+
+    <div
+      key={currentValue.id}
+      onPointerMove={(e) => {
+        const el = e.currentTarget;
+        const rect = el.getBoundingClientRect();
+        el.style.setProperty("--spot-x", `${e.clientX - rect.left}px`);
+        el.style.setProperty("--spot-y", `${e.clientY - rect.top}px`);
+      }}
+      className="origo-value-swap relative overflow-hidden rounded-2xl border border-[#DCCBB4]/35 bg-[#23281D] p-5 text-[#F4EFE5] shadow-[0_20px_50px_rgba(35,40,29,0.22)] sm:p-6"
+      style={
+        {
+          "--spot-x": "80%",
+          "--spot-y": "20%",
+        } as React.CSSProperties
+      }
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-80 transition-opacity duration-300"
+        style={{
+          background:
+            "radial-gradient(240px circle at var(--spot-x, 80%) var(--spot-y, 20%), rgba(220, 203, 180, 0.16), transparent 70%)",
+        }}
+      />
+
+      <div className="relative z-10 flex items-center justify-between border-b border-white/12 pb-2.5">
+        <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#DCCBB4]">
+          {currentValue.number} · {currentValue.label}
+        </span>
+        <span className="rounded-full border border-[#DCCBB4]/30 bg-white/[0.04] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.18em] text-[#F4EFE5]/75">
+          0{activeValue + 1} / 0{missionValues.length}
+        </span>
+      </div>
+
+      {(() => {
+        const words = currentValue.title.split(" ");
+        const lastWord = words.pop();
+        const leadWords = words.join(" ");
+        return (
+          <h3 className="relative z-10 mt-3.5 font-serif text-2xl leading-tight sm:text-4xl">
+            <span className="text-white">{leadWords} </span>
+            <span className="italic text-[#DCCBB4]">{lastWord}</span>
+          </h3>
+        );
+      })()}
+
+      <p className="relative z-10 mt-2.5 max-w-md text-sm leading-6 text-[#F4EFE5]/82 sm:leading-7">
+        {currentValue.description}
+      </p>
+
+      <div className="relative z-10 mt-4 flex items-center justify-between border-t border-white/12 pt-3">
+        <div className="flex items-center gap-1.5">
+          {missionValues.map((item, idx) => (
             <button
               key={item.id}
               type="button"
+              aria-label={`Select ${item.label}`}
               onClick={() => setActiveValue(idx)}
-              className="group relative min-w-0 text-left transition-colors"
-            >
-              <span
-                className={`block font-serif text-base transition-colors sm:text-lg ${
-                  isActive
-                    ? "text-[#667253]"
-                    : "text-[#292923]/35 group-hover:text-[#292923]/75"
-                }`}
-              >
-                {item.number}
-              </span>
-              <span
-                className={`mt-0.5 block truncate text-[9px] uppercase tracking-[0.14em] transition-colors sm:text-[10px] sm:tracking-[0.2em] ${
-                  isActive
-                    ? "font-medium text-[#292923]"
-                    : "text-[#292923]/55"
-                }`}
-              >
-                {item.label.replace("Our ", "")}
-              </span>
-              <span
-                className={`mt-2.5 block h-[2px] w-full origin-left bg-[#667253] transition-transform duration-500 sm:mt-3 ${
-                  isActive ? "scale-x-100" : "scale-x-0"
-                }`}
-              />
-            </button>
-          );
-        })}
-      </div>
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                idx === activeValue
+                  ? "w-7 bg-[#DCCBB4]"
+                  : "w-2 bg-white/25 hover:bg-white/50"
+              }`}
+            />
+          ))}
+        </div>
 
-      <div
-        key={currentValue.id}
-        className="origo-value-swap relative mt-5 overflow-hidden rounded-2xl border border-[#DCCBB4]/25 bg-[#2E3426] p-5 text-[#F4EFE5] shadow-[0_20px_50px_rgba(41,41,35,0.14)] sm:mt-6 sm:p-9"
-      >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-2 -top-6 select-none font-serif text-[104px] leading-none text-[#DCCBB4]/[0.08] sm:text-[128px]"
-        >
-          {currentValue.number}
-        </span>
-
-        <p className="text-[10px] uppercase tracking-[0.25em] text-[#DCCBB4] sm:tracking-[0.3em]">
-          {currentValue.label}
-        </p>
-
-        <h3 className="mt-2.5 font-serif text-2xl leading-tight text-white sm:mt-3 sm:text-4xl">
-          {currentValue.title}
-        </h3>
-
-        <p className="mt-3 max-w-md text-sm leading-6 text-[#F4EFE5]/80 sm:mt-4 sm:leading-7">
-          {currentValue.description}
-        </p>
+        {/* <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() =>
+              setActiveValue(
+                (prev) => (prev - 1 + missionValues.length) % missionValues.length
+              )
+            }
+            aria-label="Previous value"
+            className="flex h-7 w-7 items-center justify-center rounded-full border border-white/20 text-xs text-[#F4EFE5]/80 transition-colors hover:border-[#DCCBB4] hover:text-[#DCCBB4]"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              setActiveValue((prev) => (prev + 1) % missionValues.length)
+            }
+            aria-label="Next value"
+            className="flex h-7 w-7 items-center justify-center rounded-full border border-white/20 text-xs text-[#F4EFE5]/80 transition-colors hover:border-[#DCCBB4] hover:text-[#DCCBB4]"
+          >
+            →
+          </button>
+        </div> */}
       </div>
     </div>
+  </div>
+</div>
   </div>
 </section>
 

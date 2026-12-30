@@ -980,9 +980,9 @@ export default function RoomsPage() {
   return (
     <>
       <Header />
-      <main ref={pageRef} className="min-h-screen bg-[#F4EFE5] text-[#292923]">
+      <main ref={pageRef} className=" bg-[#F4EFE5] text-[#292923]">
         {/* Opening + 3D Folder Stack side by side */}
-        <section className="px-4 pb-16 pt-8 md:px-12 md:pb-24 md:pt-12">
+        <section className="px-4  pb-4 pt-8 md:px-12 md:pb-6 md:pt-12">
           <div className="mx-auto grid max-w-7xl items-center gap-6 rounded-3xl bg-[#2E3426] px-5 py-6 text-[#F4EFE5] lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-8 lg:px-8 lg:py-8">
             {/* Left Title — Narrower Cream Box */}
             <div className="w-full rounded-2xl bg-[#F4EFE5] p-5 text-[#292923] lg:max-w-[340px] lg:p-6">
@@ -1160,7 +1160,7 @@ export default function RoomsPage() {
         {selectedRoom && (
           <section
             ref={detailRef}
-            className="scroll-mt-28 px-6 pb-20 md:px-16 md:pb-24"
+            className="scroll-mt-28 px-6 pb-4 md:px-16 md:pb-6"
           >
             <div className="mx-auto grid max-w-7xl items-center gap-10 rounded-3xl border border-[#DCCBB4] bg-[#FAF7F2] p-6 md:grid-cols-2 md:gap-14 md:p-12">
               <div className="relative h-[380px] overflow-hidden rounded-2xl bg-[#DCCBB4] md:h-[520px]">

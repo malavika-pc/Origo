@@ -712,8 +712,8 @@ export default function Experiences() {
                 ref={(el) => {
                   cardsRef.current[idx] = el;
                 }}
-                className="absolute inset-0 flex flex-col-reverse bg-[#E6DDCF] lg:flex-col"
-              >
+className="absolute inset-0 flex flex-col bg-[#E6DDCF]"
+>
                 <div className="relative min-h-0 flex-1 overflow-hidden">
                   <Image
                     src={experience.image}
@@ -723,8 +723,7 @@ export default function Experiences() {
                     className="object-cover"
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#292923]/40 via-transparent to-transparent" />
-
+<div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#E6DDCF] via-[#E6DDCF]/65 to-transparent" />
                   <span className="absolute bottom-5 left-5 text-[10px] tracking-[0.25em] text-white">
                     {experience.label}
                   </span>
@@ -734,8 +733,7 @@ export default function Experiences() {
                   </span>
                 </div>
 
-                <div className="flex flex-col justify-between gap-2 bg-[#E6DDCF] px-5 py-4 sm:flex-row sm:items-center sm:px-8 sm:py-6">
-                  <div>
+<div className="relative z-10 -mt-6 flex flex-col justify-between gap-2 bg-gradient-to-b from-transparent via-[#E6DDCF]/95 to-[#E6DDCF] px-5 pt-7 pb-4 sm:-mt-8 sm:flex-row sm:items-center sm:px-8 sm:pt-9 sm:pb-6">                  <div>
                     <h3 className="font-serif text-2xl text-[#292923] sm:text-3xl">
                       {experience.title}
                     </h3>

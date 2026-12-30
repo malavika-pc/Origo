@@ -1,4 +1,4 @@
-@import "tailwindcss";
+/* @import "tailwindcss";
 
 :root {
   --background: #F4EFE5;
@@ -41,6 +41,61 @@ body {
   color: var(--foreground);
   font-family: var(--font-body), Arial, Helvetica, sans-serif;
 }
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading), Georgia, serif;
+} */
+
+
+@import "tailwindcss";
+
+:root {
+  --background: #F4EFE5;
+  --foreground: #292923;
+
+  --color-cream: #F4EFE5;
+  --color-sand: #DCCBB4;
+  --color-olive: #667253;
+  --color-terracotta: #B9684D;
+  --color-charcoal: #292923;
+
+  --font-heading: var(--font-dm-serif); 
+  --font-body: var(--font-manrope);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-cream: var(--color-cream);
+  --color-sand: var(--color-sand);
+  --color-olive: var(--color-olive);
+  --color-terracotta: var(--color-terracotta);
+  --color-charcoal: var(--color-charcoal);
+
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-heading);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+}
+
 h1,
 h2,
 h3,

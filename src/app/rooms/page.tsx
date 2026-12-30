@@ -365,6 +365,457 @@
 
 
 
+// "use client";
+
+// import Header from "@/components/layout/Header";
+// import Image from "next/image";
+// import Link from "next/link";
+// import { useEffect, useRef, useState } from "react";
+// import gsap from "gsap";
+// import Footer from "@/components/layout/Footer";
+
+// const roomDetails = [
+//   {
+//     number: "01",
+//     name: "Deluxe Room",
+//     tabLabel: "01 Deluxe Room",
+//     subtitle: "A comfortable place to unwind.",
+//     description:
+//       "Settle into a welcoming space designed to make every moment of your stay relaxing. The Deluxe Room brings together simple comfort and a peaceful atmosphere.",
+//     image: "/images/rooms/deluxe-room.jpg",
+//     suitableFor: "Couples and individual travellers",
+//     roomStyle: "Warm and comfortable",
+//     highlights: [
+//       "Thoughtfully arranged interiors",
+//       "Comfortable sleeping space",
+//       "A relaxing atmosphere",
+//     ],
+//   },
+//   {
+//     number: "02",
+//     name: "Premium Room",
+//     tabLabel: "02 Premium Room",
+//     subtitle: "A little more space. A little more comfort.",
+//     description:
+//       "Enjoy a stay with additional space and thoughtfully arranged interiors. The Premium Room offers a welcoming setting to relax after a day exploring Wayanad.",
+//     image: "/images/rooms/premium-room.jpg",
+//     suitableFor: "Guests looking for extra comfort",
+//     roomStyle: "Spacious and inviting",
+//     highlights: [
+//       "Additional space to relax",
+//       "Comfort-focused interiors",
+//       "A calm and welcoming setting",
+//     ],
+//   },
+//   {
+//     number: "03",
+//     name: "Luxury Suite",
+//     tabLabel: "03 Luxury Suite",
+//     subtitle: "Space to make yourself at home.",
+//     description:
+//       "Discover a spacious setting designed for a more relaxed stay. With its generous layout and inviting atmosphere, the Luxury Suite offers room to slow down and enjoy your time at Origo.",
+//     image: "/images/rooms/luxury-suite.jpg",
+//     suitableFor: "Families and small groups",
+//     roomStyle: "Spacious and relaxing",
+//     highlights: [
+//       "Generous living space",
+//       "Comfortable room arrangement",
+//       "A welcoming atmosphere",
+//     ],
+//   },
+// ];
+
+// export default function RoomsPage() {
+//   const pageRef = useRef<HTMLElement>(null);
+//   const detailRef = useRef<HTMLElement>(null);
+
+//   const [frontIndex, setFrontIndex] = useState(0);
+//   const [isSpread, setIsSpread] = useState(false);
+//   const [selectedRoomIndex, setSelectedRoomIndex] = useState<number | null>(
+//     null
+//   );
+// const [isMobile, setIsMobile] = useState(false);
+//   const stackRef = useRef<HTMLDivElement>(null);
+//   useEffect(() => {
+//     const page = pageRef.current;
+//     if (!page) return;
+
+//     const ctx = gsap.context(() => {
+//       gsap.from(".rooms-intro-anim", {
+//         opacity: 0,
+//         y: 24,
+//         duration: 0.8,
+//         stagger: 0.12,
+//         ease: "power3.out",
+//       });
+//     }, page);
+
+//     return () => ctx.revert();
+//   }, []);
+
+//   useEffect(() => {
+//     if (selectedRoomIndex === null || !detailRef.current) return;
+
+//     gsap.fromTo(
+//       detailRef.current,
+//       { opacity: 0, y: 26 },
+//       { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }
+//     );
+//   }, [selectedRoomIndex]);
+
+//   useEffect(() => {
+//     const mq = window.matchMedia("(max-width: 767px)");
+//     const update = () => setIsMobile(mq.matches);
+//     update();
+//     mq.addEventListener("change", update);
+//     return () => mq.removeEventListener("change", update);
+//   }, []);
+
+//   useEffect(() => {
+//     if (!isMobile || !stackRef.current) return;
+
+//     const observer = new IntersectionObserver(
+//       ([entry]) => {
+//         setIsSpread(entry.isIntersecting);
+//       },
+//       {
+//         threshold: 0.45,
+//         rootMargin: "-40px 0px -40px 0px",
+//       }
+//     );
+
+//     observer.observe(stackRef.current);
+//     return () => observer.disconnect();
+//   }, [isMobile]);
+
+// const handleCardClick = (index: number) => {
+//     setFrontIndex(index);
+//     setSelectedRoomIndex(index);
+//     if (!isMobile) {
+//       setIsSpread(false);
+//     }
+
+//     requestAnimationFrame(() => {
+//       detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+//     });
+//   };
+
+//   const selectedRoom =
+//     selectedRoomIndex !== null ? roomDetails[selectedRoomIndex] : null;
+
+//   return (
+//     <>
+//       <Header />
+//       <main ref={pageRef} className="min-h-screen bg-[#F4EFE5] text-[#292923]">
+//         {/* Opening */}
+//         <section className="px-6 pb-12 pt-20 md:px-16 md:pt-24">
+//           <div className="mx-auto max-w-7xl">
+//             <div className="rooms-intro-anim mb-6 flex items-center gap-4">
+//               <span className="h-px w-12 bg-[#667253]" />
+//               <p className="text-xs tracking-[0.3em] text-[#667253]">
+//                 THE ROOMS AT ORIGO
+//               </p>
+//             </div>
+
+//             <div className="grid gap-8 md:grid-cols-[1.4fr_0.6fr] md:items-end">
+//               <h1 className="rooms-intro-anim max-w-4xl font-serif text-5xl leading-[1.08] md:text-7xl lg:text-8xl">
+//                 <span className="block">Find your</span>
+//                 <span className="block text-[#667253]">space to unwind.</span>
+//               </h1>
+
+//               {/* <p className="rooms-intro-anim max-w-sm pb-2 text-base leading-8 text-[#6C6A60]">
+//                 Move across the room stack to fan them out, then click a room
+//                 to view its details.
+//               </p> */}
+//             </div>
+//           </div>
+//         </section>
+
+//         {/* Video-inspired 3D Folder Stack */}
+//         <section className="px-4 pb-20 md:px-16 md:pb-24">
+//           <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl bg-[#2E3426] px-5 py-12 text-[#F4EFE5] md:px-12 md:py-16">
+//             <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+//               <div>
+//                 <h2 className="mt-1.5 font-serif text-2xl md:text-4xl">
+//                   {roomDetails[frontIndex].name}
+//                 </h2>
+//               </div>
+
+//                 {/* <button
+//                   type="button"
+//                   onClick={() => setIsSpread((prev) => !prev)}
+//                   className="rounded-full border border-[#DCCBB4]/40 px-5 py-2 text-xs tracking-[0.2em] text-[#F4EFE5] transition hover:bg-[#F4EFE5] hover:text-[#0D0D0C] md:hidden"
+//                 >
+//                   {isSpread ? "STACK" : "SPREAD"}
+//                 </button> */}
+              
+//             </div>
+
+//             {/* Single consistent hover trigger on the stack container */}
+//         <div
+//               ref={stackRef}
+//               className="relative mx-auto flex h-[360px] w-full max-w-5xl items-center justify-center sm:h-[430px]"
+//               style={{ perspective: "1600px" }}
+//               onPointerEnter={(e) => {
+//                 if (e.pointerType === "mouse") setIsSpread(true);
+//               }}
+//               onPointerLeave={(e) => {
+//                 if (e.pointerType === "mouse") setIsSpread(false);
+//               }}
+//             >
+//               {roomDetails.map((room, index) => {
+//                 // frontIndex-നെ അടിസ്ഥാനമാക്കി cyclic order (വീഡിയോയിലെ 3-card depth പോലെ)
+//                 const rel =
+//                   (index - frontIndex + roomDetails.length) % roomDetails.length;
+//                 const isFront = rel === 0;
+
+// const spreadX = isMobile
+//                   ? rel === 0
+//                     ? -48
+//                     : rel === 1
+//                       ? 0
+//                       : 48
+//                   : rel === 0
+//                     ? -155
+//                     : rel === 1
+//                       ? 35
+//                       : 215;
+
+//                 const spreadY = isMobile
+//                   ? rel === 0
+//                     ? 14
+//                     : rel === 1
+//                       ? -8
+//                       : -24
+//                   : rel === 0
+//                     ? 12
+//                     : rel === 1
+//                       ? -14
+//                       : -34;
+
+//                 const spreadZ = isMobile
+//                   ? rel === 0
+//                     ? 36
+//                     : -28
+//                   : rel === 0
+//                     ? 110
+//                     : rel === 1
+//                       ? 0
+//                       : -110;
+
+//                 const spreadRotY = isMobile
+//                   ? rel === 0
+//                     ? -7
+//                     : -11
+//                   : rel === 0
+//                     ? -16
+//                     : rel === 1
+//                       ? -20
+//                       : -24;
+//                 const stackX = 0;
+//                 const stackY = rel === 0 ? 14 : rel === 1 ? -14 : -32;
+//                 const stackZ = rel === 0 ? 40 : rel === 1 ? -55 : -130;
+//                 const stackRotY = 0;
+
+//                 const transform = isSpread
+//                   ? `translate3d(${spreadX}px, ${spreadY}px, ${spreadZ}px) rotateY(${spreadRotY}deg) scale(${
+//                       isFront ? 1 : 0.94
+//                     })`
+//                   : `translate3d(${stackX}px, ${stackY}px, ${stackZ}px) rotateY(${stackRotY}deg) scale(${
+//                       isFront ? 1 : rel === 1 ? 0.95 : 0.9
+//                     })`;
+
+//                 return (
+//                   <button
+//                     key={room.number}
+//                     type="button"
+//                     onClick={() => handleCardClick(index)}
+//                     style={{
+//                       transform,
+//                       zIndex: rel === 0 ? 30 : rel === 1 ? 20 : 10,
+//                       transformStyle: "preserve-3d",
+//                     }}
+//                     className="group absolute w-[76%] max-w-[460px] text-left transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none"
+//                   >
+//                     {/* Folder Tab */}
+//                     <div
+//                       className={`ml-4 inline-flex rounded-t-xl border border-b-0 px-4 py-1.5 text-[11px] tracking-[0.14em] transition-colors ${
+//                         selectedRoomIndex === index
+//                           ? "border-[#DCCBB4] bg-[#2A2A24] text-[#F4EFE5]"
+//                           : "border-white/15 bg-[#1B1B18] text-[#DCCBB4]"
+//                       }`}
+//                     >
+//                       {room.tabLabel}
+//                     </div>
+
+//                     {/* Card */}
+//                     <div className="relative h-[265px] overflow-hidden rounded-2xl rounded-tl-none border border-white/15 bg-[#1B1B18] shadow-[0_28px_70px_rgba(0,0,0,0.65)] sm:h-[320px]">
+//                       <Image
+//                         src={room.image}
+//                         alt={room.name}
+//                         fill
+//                         priority={index === 0}
+//                         sizes="(max-width: 768px) 82vw, 460px"
+//                         className="object-cover transition-transform duration-700 group-hover:scale-105"
+//                       />
+//                       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+//                       <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+//                         <div>
+//                           <p className="text-[10px] tracking-[0.26em] text-[#DCCBB4]">
+//                             ROOM {room.number}
+//                           </p>
+//                           <p className="mt-1 font-serif text-2xl text-white">
+//                             {room.name}
+//                           </p>
+//                         </div>
+//                         <span className="rounded-full bg-white/15 px-3 py-1 text-[10px] tracking-[0.2em] text-white backdrop-blur-sm">
+//                           DETAILS ↗
+//                         </span>
+//                       </div>
+//                     </div>
+//                   </button>
+//                 );
+//               })}
+//             </div>
+//           </div>
+//         </section>
+
+//         {/* Clicked room details ONLY */}
+//         {selectedRoom && (
+//           <section
+//             ref={detailRef}
+//             className="scroll-mt-28 px-6 pb-24 md:px-16 md:pb-32"
+//           >
+//             <div className="mx-auto grid max-w-7xl items-center gap-10 rounded-3xl border border-[#DCCBB4] bg-[#FAF7F2] p-6 md:grid-cols-2 md:gap-14 md:p-12">
+//               <div className="relative h-[380px] overflow-hidden rounded-2xl bg-[#DCCBB4] md:h-[520px]">
+//                 <Image
+//                   src={selectedRoom.image}
+//                   alt={selectedRoom.name}
+//                   fill
+//                   sizes="(max-width: 768px) 100vw, 50vw"
+//                   className="object-cover"
+//                 />
+//                 <div className="absolute bottom-5 left-5">
+//                   <span className="bg-[#F4EFE5] px-4 py-2 text-xs tracking-[0.2em] text-[#292923]">
+//                     ROOM {selectedRoom.number}
+//                   </span>
+//                 </div>
+//               </div>
+
+//               <div>
+//                 <div className="mb-5 flex items-center gap-4">
+//                   <span className="text-sm text-[#667253]">
+//                     {selectedRoom.number}
+//                   </span>
+//                   <span className="h-px w-12 bg-[#667253]" />
+//                   <span className="text-xs tracking-[0.22em] text-[#777468]">
+//                     ORIGO ACCOMMODATION
+//                   </span>
+//                 </div>
+
+//                 <h2 className="mb-3 font-serif text-4xl leading-tight md:text-6xl">
+//                   {selectedRoom.name}
+//                 </h2>
+
+//                 <p className="mb-5 text-lg text-[#667253]">
+//                   {selectedRoom.subtitle}
+//                 </p>
+
+//                 <p className="mb-8 max-w-lg text-sm leading-8 text-[#6C6A60] md:text-base">
+//                   {selectedRoom.description}
+//                 </p>
+
+//                 <div className="grid grid-cols-2 gap-6 border-y border-[#DCCBB4] py-6">
+//                   <div>
+//                     <p className="mb-1.5 text-[10px] tracking-[0.2em] text-[#8C897D]">
+//                       SUITABLE FOR
+//                     </p>
+//                     <p className="text-sm leading-6">
+//                       {selectedRoom.suitableFor}
+//                     </p>
+//                   </div>
+
+//                   <div>
+//                     <p className="mb-1.5 text-[10px] tracking-[0.2em] text-[#8C897D]">
+//                       ROOM STYLE
+//                     </p>
+//                     <p className="text-sm leading-6">{selectedRoom.roomStyle}</p>
+//                   </div>
+//                 </div>
+
+//                 <div className="py-6">
+//                   <p className="mb-4 text-[10px] tracking-[0.2em] text-[#8C897D]">
+//                     ROOM HIGHLIGHTS
+//                   </p>
+//                   <ul className="space-y-3">
+//                     {selectedRoom.highlights.map((highlight) => (
+//                       <li
+//                         key={highlight}
+//                         className="flex items-center gap-3 text-sm text-[#555449]"
+//                       >
+//                         <span className="h-1.5 w-1.5 rounded-full bg-[#667253]" />
+//                         {highlight}
+//                       </li>
+//                     ))}
+//                   </ul>
+//                 </div>
+
+//                 <div className="flex flex-wrap items-center gap-6 pt-2">
+//                   <Link
+//                     href="/contact"
+//                     className="inline-flex items-center gap-4 border-b border-[#667253] pb-2 text-xs tracking-[0.18em] transition-all duration-300 hover:gap-6"
+//                   >
+//                     ENQUIRE ABOUT THIS ROOM
+//                     <span className="text-lg">↗</span>
+//                   </Link>
+
+//                   <button
+//                     type="button"
+//                     onClick={() => setSelectedRoomIndex(null)}
+//                     className="text-xs tracking-[0.18em] text-[#777468] underline underline-offset-4 hover:text-[#292923]"
+//                   >
+//                     CLOSE
+//                   </button>
+//                 </div>
+//               </div>
+//             </div>
+//           </section>
+//         )}
+
+//         {/* Closing enquiry section */}
+//         {/* <section className="bg-[#292923] px-6 py-24 text-center text-[#F4EFE5] md:px-16 md:py-32">
+//           <div className="mx-auto max-w-3xl">
+//             <p className="mb-6 text-xs tracking-[0.3em] text-[#C4C5A8]">
+//               YOUR STAY STARTS HERE
+//             </p>
+//             <h2 className="mb-7 font-serif text-4xl leading-tight md:text-6xl">
+//               A comfortable stay
+//               <br />
+//               is waiting for you.
+//             </h2>
+//             <p className="mx-auto mb-10 max-w-lg text-sm leading-7 text-[#D0CFC4]">
+//               Have questions or planning a visit? Get in touch with us and let
+//               us help you plan your stay at Origo.
+//             </p>
+//             <Link
+//               href="/contact"
+//               className="inline-flex border border-[#DCCBB4] px-9 py-4 text-xs tracking-[0.2em] transition-colors duration-300 hover:bg-[#F4EFE5] hover:text-[#292923]"
+//             >
+//               MAKE AN ENQUIRY
+//             </Link>
+//           </div>
+//         </section> */}
+
+//       </main>
+//       <Footer/>
+//     </>
+//   );
+// }
+
+
+
+
+
 "use client";
 
 import Header from "@/components/layout/Header";
@@ -428,14 +879,16 @@ const roomDetails = [
 export default function RoomsPage() {
   const pageRef = useRef<HTMLElement>(null);
   const detailRef = useRef<HTMLElement>(null);
+  const stackRef = useRef<HTMLDivElement>(null);
 
   const [frontIndex, setFrontIndex] = useState(0);
   const [isSpread, setIsSpread] = useState(false);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [selectedRoomIndex, setSelectedRoomIndex] = useState<number | null>(
     null
   );
-const [isMobile, setIsMobile] = useState(false);
-  const stackRef = useRef<HTMLDivElement>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
   useEffect(() => {
     const page = pageRef.current;
     if (!page) return;
@@ -472,27 +925,46 @@ const [isMobile, setIsMobile] = useState(false);
   }, []);
 
   useEffect(() => {
-    if (!isMobile || !stackRef.current) return;
+    const el = stackRef.current;
+    if (!el || !isMobile) return;
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
+      (entries) => {
+        const entry = entries[0];
         setIsSpread(entry.isIntersecting);
       },
       {
-        threshold: 0.45,
-        rootMargin: "-40px 0px -40px 0px",
+        threshold: 0.15,
+        rootMargin: "0px 0px -10% 0px",
       }
     );
 
-    observer.observe(stackRef.current);
-    return () => observer.disconnect();
+    observer.observe(el);
+
+    const checkScrollFallback = () => {
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const inView = rect.top < vh * 0.82 && rect.bottom > vh * 0.18;
+      setIsSpread(inView);
+    };
+
+    checkScrollFallback();
+    window.addEventListener("scroll", checkScrollFallback, { passive: true });
+    window.addEventListener("resize", checkScrollFallback);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", checkScrollFallback);
+      window.removeEventListener("resize", checkScrollFallback);
+    };
   }, [isMobile]);
 
-const handleCardClick = (index: number) => {
+  const handleCardClick = (index: number) => {
     setFrontIndex(index);
     setSelectedRoomIndex(index);
     if (!isMobile) {
       setIsSpread(false);
+      setHoveredIndex(null);
     }
 
     requestAnimationFrame(() => {
@@ -522,11 +994,6 @@ const handleCardClick = (index: number) => {
                 <span className="block">Find your</span>
                 <span className="block text-[#667253]">space to unwind.</span>
               </h1>
-
-              {/* <p className="rooms-intro-anim max-w-sm pb-2 text-base leading-8 text-[#6C6A60]">
-                Move across the room stack to fan them out, then click a room
-                to view its details.
-              </p> */}
             </div>
           </div>
         </section>
@@ -540,19 +1007,10 @@ const handleCardClick = (index: number) => {
                   {roomDetails[frontIndex].name}
                 </h2>
               </div>
-
-                {/* <button
-                  type="button"
-                  onClick={() => setIsSpread((prev) => !prev)}
-                  className="rounded-full border border-[#DCCBB4]/40 px-5 py-2 text-xs tracking-[0.2em] text-[#F4EFE5] transition hover:bg-[#F4EFE5] hover:text-[#0D0D0C] md:hidden"
-                >
-                  {isSpread ? "STACK" : "SPREAD"}
-                </button> */}
-              
             </div>
 
             {/* Single consistent hover trigger on the stack container */}
-        <div
+            <div
               ref={stackRef}
               className="relative mx-auto flex h-[360px] w-full max-w-5xl items-center justify-center sm:h-[430px]"
               style={{ perspective: "1600px" }}
@@ -560,16 +1018,19 @@ const handleCardClick = (index: number) => {
                 if (e.pointerType === "mouse") setIsSpread(true);
               }}
               onPointerLeave={(e) => {
-                if (e.pointerType === "mouse") setIsSpread(false);
+                if (e.pointerType === "mouse") {
+                  setIsSpread(false);
+                  setHoveredIndex(null);
+                }
               }}
             >
               {roomDetails.map((room, index) => {
-                // frontIndex-നെ അടിസ്ഥാനമാക്കി cyclic order (വീഡിയോയിലെ 3-card depth പോലെ)
                 const rel =
                   (index - frontIndex + roomDetails.length) % roomDetails.length;
                 const isFront = rel === 0;
+                const isHovered = !isMobile && hoveredIndex === index;
 
-const spreadX = isMobile
+                const spreadX = isMobile
                   ? rel === 0
                     ? -48
                     : rel === 1
@@ -612,30 +1073,53 @@ const spreadX = isMobile
                     : rel === 1
                       ? -20
                       : -24;
+
                 const stackX = 0;
                 const stackY = rel === 0 ? 14 : rel === 1 ? -14 : -32;
                 const stackZ = rel === 0 ? 40 : rel === 1 ? -55 : -130;
                 const stackRotY = 0;
 
-                const transform = isSpread
-                  ? `translate3d(${spreadX}px, ${spreadY}px, ${spreadZ}px) rotateY(${spreadRotY}deg) scale(${
-                      isFront ? 1 : 0.94
-                    })`
-                  : `translate3d(${stackX}px, ${stackY}px, ${stackZ}px) rotateY(${stackRotY}deg) scale(${
-                      isFront ? 1 : rel === 1 ? 0.95 : 0.9
-                    })`;
+                // const liftY = isHovered ? -22 : 0;
+                // const liftZ = isHovered ? 38 : 0;
+
+const liftY = isHovered ? -16 : 0;
+const baseX = isSpread ? spreadX : stackX;
+const baseY = (isSpread ? spreadY : stackY) + liftY;
+const baseZ = isSpread ? spreadZ : stackZ;
+const baseRotY = isSpread ? spreadRotY : stackRotY;
+const baseScale = isSpread
+  ? isFront
+    ? 1
+    : 0.94
+  : isFront
+    ? 1
+    : rel === 1
+      ? 0.95
+      : 0.9;
+
+                const transform = `translate3d(${baseX}px, ${baseY}px, ${baseZ}px) rotateY(${baseRotY}deg) scale(${baseScale})`;
 
                 return (
                   <button
                     key={room.number}
                     type="button"
                     onClick={() => handleCardClick(index)}
-                    style={{
-                      transform,
-                      zIndex: rel === 0 ? 30 : rel === 1 ? 20 : 10,
-                      transformStyle: "preserve-3d",
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === "mouse") {
+                        setIsSpread(true);
+                        setHoveredIndex(index);
+                      }
                     }}
-                    className="group absolute w-[76%] max-w-[460px] text-left transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none"
+                    onPointerLeave={(e) => {
+                      if (e.pointerType === "mouse") setHoveredIndex(null);
+                    }}
+style={{
+  transform,
+  zIndex: rel === 0 ? 30 : rel === 1 ? 20 : 10,
+  transformStyle: "preserve-3d",
+  willChange: "transform",
+}}
+                    className="group absolute w-[76%] max-w-[460px] text-left transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none"
                   >
                     {/* Folder Tab */}
                     <div
@@ -781,33 +1265,8 @@ const spreadX = isMobile
             </div>
           </section>
         )}
-
-        {/* Closing enquiry section */}
-        {/* <section className="bg-[#292923] px-6 py-24 text-center text-[#F4EFE5] md:px-16 md:py-32">
-          <div className="mx-auto max-w-3xl">
-            <p className="mb-6 text-xs tracking-[0.3em] text-[#C4C5A8]">
-              YOUR STAY STARTS HERE
-            </p>
-            <h2 className="mb-7 font-serif text-4xl leading-tight md:text-6xl">
-              A comfortable stay
-              <br />
-              is waiting for you.
-            </h2>
-            <p className="mx-auto mb-10 max-w-lg text-sm leading-7 text-[#D0CFC4]">
-              Have questions or planning a visit? Get in touch with us and let
-              us help you plan your stay at Origo.
-            </p>
-            <Link
-              href="/contact"
-              className="inline-flex border border-[#DCCBB4] px-9 py-4 text-xs tracking-[0.2em] transition-colors duration-300 hover:bg-[#F4EFE5] hover:text-[#292923]"
-            >
-              MAKE AN ENQUIRY
-            </Link>
-          </div>
-        </section> */}
-
       </main>
-      <Footer/>
+      <Footer />
     </>
   );
 }

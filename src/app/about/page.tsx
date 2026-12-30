@@ -86,7 +86,11 @@ const heroRef = useRef<HTMLElement>(null);
   const [activePlace, setActivePlace] = useState(0);
   const [detailCard, setDetailCard] = useState<DetailTrailCard | null>(null);
 
-const spawnDetailCard = (clientX: number, clientY: number) => {
+const spawnDetailCard = (
+  clientX: number,
+  clientY: number,
+  options?: { force?: boolean }
+) => {
   const hero = heroRef.current;
   if (!hero) return;
 
@@ -99,10 +103,11 @@ const spawnDetailCard = (clientX: number, clientY: number) => {
   }
 
   const prev = lastPosRef.current;
-  if (prev && Math.hypot(rawX - prev.x, rawY - prev.y) < 125) return;
+  if (!options?.force && prev && Math.hypot(rawX - prev.x, rawY - prev.y) < 125) {
+    return;
+  }
   lastPosRef.current = { x: rawX, y: rawY };
 
-  // Keep inside the entire hero image frame without edge clipping
   const padX = Math.min(145, rect.width / 2);
   const padY = Math.min(95, rect.height / 2);
   const x = Math.min(Math.max(rawX, padX), Math.max(padX, rect.width - padX));
@@ -129,7 +134,7 @@ const spawnDetailCard = (clientX: number, clientY: number) => {
 
   hideTimeoutRef.current = window.setTimeout(() => {
     setDetailCard((curr) => (curr?.id === id ? null : curr));
-  }, 1150);
+  }, 1450);
 };
 
   useEffect(() => {
@@ -265,12 +270,23 @@ const spawnDetailCard = (clientX: number, clientY: number) => {
         {/* 01 - Opening Hero with Single Non-Stacking Cursor Detail Pop */}
 <section
   ref={heroRef}
-  onMouseMove={(e) => spawnDetailCard(e.clientX, e.clientY)}
-  onMouseLeave={() => {
-    lastPosRef.current = null;
-    setDetailCard(null);
+  onPointerMove={(e) => {
+    if (e.pointerType === "mouse") {
+      spawnDetailCard(e.clientX, e.clientY);
+    }
   }}
-  className="relative flex min-h-[84vh] items-center justify-center overflow-hidden px-6 text-center"
+  onPointerDown={(e) => {
+    if (e.pointerType !== "mouse") {
+      spawnDetailCard(e.clientX, e.clientY, { force: true });
+    }
+  }}
+  onPointerLeave={(e) => {
+    if (e.pointerType === "mouse") {
+      lastPosRef.current = null;
+      setDetailCard(null);
+    }
+  }}
+  className="relative flex min-h-[84vh] items-center justify-center overflow-hidden px-6 text-center touch-pan-y"
 >
   <div className="about-hero-img absolute inset-0">
     <Image

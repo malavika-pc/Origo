@@ -896,9 +896,9 @@ export default function RoomsPage() {
     const ctx = gsap.context(() => {
       gsap.from(".rooms-intro-anim", {
         opacity: 0,
-        y: 24,
-        duration: 0.8,
-        stagger: 0.12,
+        y: 20,
+        duration: 0.75,
+        stagger: 0.1,
         ease: "power3.out",
       });
     }, page);
@@ -911,7 +911,7 @@ export default function RoomsPage() {
 
     gsap.fromTo(
       detailRef.current,
-      { opacity: 0, y: 26 },
+      { opacity: 0, y: 24 },
       { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }
     );
   }, [selectedRoomIndex]);
@@ -941,7 +941,8 @@ export default function RoomsPage() {
     observer.observe(el);
     return () => observer.disconnect();
   }, [isMobile]);
-useEffect(() => {
+
+  useEffect(() => {
     if (!isMobile || !isSpread) {
       setHoveredIndex(null);
       return;
@@ -959,6 +960,7 @@ useEffect(() => {
       window.clearInterval(timer);
     };
   }, [isMobile, isSpread]);
+
   const handleCardClick = (index: number) => {
     setFrontIndex(index);
     setSelectedRoomIndex(index);
@@ -979,40 +981,28 @@ useEffect(() => {
     <>
       <Header />
       <main ref={pageRef} className="min-h-screen bg-[#F4EFE5] text-[#292923]">
-        {/* Opening */}
-        <section className="px-6 pb-12 pt-20 md:px-16 md:pt-24">
-          <div className="mx-auto max-w-7xl">
-            <div className="rooms-intro-anim mb-6 flex items-center gap-4">
-              <span className="h-px w-12 bg-[#667253]" />
-              <p className="text-xs tracking-[0.3em] text-[#667253]">
-                THE ROOMS AT ORIGO
-              </p>
-            </div>
+        {/* Opening + 3D Folder Stack side by side */}
+        <section className="px-4 pb-16 pt-8 md:px-12 md:pb-24 md:pt-12">
+          <div className="mx-auto grid max-w-7xl items-center gap-6 rounded-3xl bg-[#2E3426] px-5 py-6 text-[#F4EFE5] lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-8 lg:px-8 lg:py-8">
+            {/* Left Title — Narrower Cream Box */}
+            <div className="w-full rounded-2xl bg-[#F4EFE5] p-5 text-[#292923] lg:max-w-[340px] lg:p-6">
+              <div className="rooms-intro-anim mb-3 flex items-center gap-2.5">
+                <span className="h-px w-8 bg-[#667253]" />
+                <p className="text-[10px] tracking-[0.28em] text-[#667253]">
+                  THE ROOMS AT ORIGO
+                </p>
+              </div>
 
-            <div className="grid gap-8 md:grid-cols-[1.4fr_0.6fr] md:items-end">
-              <h1 className="rooms-intro-anim max-w-4xl font-serif text-5xl leading-[1.08] md:text-7xl lg:text-8xl">
+              <h1 className="rooms-intro-anim font-serif text-4xl leading-[1.06] sm:text-5xl">
                 <span className="block">Find your</span>
                 <span className="block text-[#667253]">space to unwind.</span>
               </h1>
             </div>
-          </div>
-        </section>
 
-        {/* Video-inspired 3D Folder Stack */}
-        <section className="px-4 pb-20 md:px-16 md:pb-24">
-          <div className="mx-auto max-w-7xl overflow-x-clip rounded-3xl bg-[#2E3426] px-5 py-12 text-[#F4EFE5] sm:overflow-hidden md:px-12 md:py-16">
-            <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <h2 className="mt-1.5 font-serif text-2xl md:text-4xl">
-                  {roomDetails[frontIndex].name}
-                </h2>
-              </div>
-            </div>
-
-            {/* Single consistent hover trigger on the stack container */}
+            {/* Right Folder Stack */}
             <div
               ref={stackRef}
-              className="relative mx-auto flex h-[390px] w-full max-w-5xl items-center justify-center sm:h-[430px]"
+              className="relative mx-auto flex h-[360px] w-full items-center justify-center overflow-hidden sm:h-[400px]"
               style={{ perspective: "1600px" }}
               onPointerEnter={(e) => {
                 if (e.pointerType === "mouse") setIsSpread(true);
@@ -1028,30 +1018,30 @@ useEffect(() => {
                 const rel =
                   (index - frontIndex + roomDetails.length) % roomDetails.length;
                 const isFront = rel === 0;
-const isHovered = hoveredIndex === index;
+                const isHovered = hoveredIndex === index;
                 const spreadX = isMobile
                   ? rel === 0
-                    ? -54
+                    ? -44
                     : rel === 1
                       ? 0
-                      : 54
+                      : 44
                   : rel === 0
-                    ? -155
+                    ? -135
                     : rel === 1
-                      ? 35
-                      : 215;
+                      ? 30
+                      : 185;
 
                 const spreadY = isMobile
                   ? rel === 0
-                    ? 14
-                    : rel === 1
-                      ? -4
-                      : -20
-                  : rel === 0
                     ? 12
                     : rel === 1
-                      ? -14
-                      : -34;
+                      ? -4
+                      : -18
+                  : rel === 0
+                    ? 10
+                    : rel === 1
+                      ? -12
+                      : -28;
 
                 const spreadZ = isMobile
                   ? rel === 0
@@ -1076,11 +1066,11 @@ const isHovered = hoveredIndex === index;
                       : -24;
 
                 const stackX = 0;
-                const stackY = rel === 0 ? 14 : rel === 1 ? -14 : -32;
+                const stackY = rel === 0 ? 12 : rel === 1 ? -12 : -26;
                 const stackZ = rel === 0 ? 40 : rel === 1 ? -55 : -130;
                 const stackRotY = 0;
 
-                const liftY = isHovered ? -16 : 0;
+                const liftY = isHovered ? -14 : 0;
                 const baseX = isSpread ? spreadX : stackX;
                 const baseY = (isSpread ? spreadY : stackY) + liftY;
                 const baseZ = isSpread ? spreadZ : stackZ;
@@ -1117,7 +1107,7 @@ const isHovered = hoveredIndex === index;
                       transformStyle: "preserve-3d",
                       willChange: "transform",
                     }}
-                    className="group absolute w-[72%] max-w-[460px] text-left transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none sm:w-[76%]"
+                    className="group absolute w-[76%] max-w-[420px] text-left transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none"
                   >
                     {/* Folder Tab */}
                     <div
@@ -1131,13 +1121,13 @@ const isHovered = hoveredIndex === index;
                     </div>
 
                     {/* Card */}
-                    <div className="relative h-[265px] overflow-hidden rounded-2xl rounded-tl-none border border-white/15 bg-[#1B1B18] shadow-[0_28px_70px_rgba(0,0,0,0.65)] sm:h-[320px]">
+                    <div className="relative h-[255px] overflow-hidden rounded-2xl rounded-tl-none border border-white/15 bg-[#1B1B18] shadow-[0_28px_70px_rgba(0,0,0,0.65)] sm:h-[305px]">
                       <Image
                         src={room.image}
                         alt={room.name}
                         fill
                         priority={index === 0}
-                        sizes="(max-width: 768px) 82vw, 460px"
+                        sizes="(max-width: 768px) 82vw, 420px"
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
@@ -1170,7 +1160,7 @@ const isHovered = hoveredIndex === index;
         {selectedRoom && (
           <section
             ref={detailRef}
-            className="scroll-mt-28 px-6 pb-24 md:px-16 md:pb-32"
+            className="scroll-mt-28 px-6 pb-20 md:px-16 md:pb-24"
           >
             <div className="mx-auto grid max-w-7xl items-center gap-10 rounded-3xl border border-[#DCCBB4] bg-[#FAF7F2] p-6 md:grid-cols-2 md:gap-14 md:p-12">
               <div className="relative h-[380px] overflow-hidden rounded-2xl bg-[#DCCBB4] md:h-[520px]">
